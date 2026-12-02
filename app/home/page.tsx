@@ -23,13 +23,13 @@ export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
   const [showBubble, setShowBubble] = useState(false);
 
-  return (  <div className="flex min-h-screen flex-col bg-black text-neutral-900">
-
+  return (
     <div
-  className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
-  style={{ backgroundImage: "url('/mundo.png')" }}
->
-</div>
+      className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
+      style={{ backgroundImage: "url('/mundo.png')" }}
+    >
+
+      <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
 
         {/* 사진 3개 */}
         <div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
@@ -76,7 +76,6 @@ export default function Home() {
               이 손바닥에 담긴 것이
               <br />
               500일인가......
-              
 
               {/* 말풍선 꼬리 */}
               <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 bg-white" />
@@ -120,7 +119,7 @@ export default function Home() {
       </main>
 
       {/* 푸터 */}
-      <footer className="py-10 text-center text-xs text-neutral-400">
+      <footer className="py-10 text-center text-xs text-white">
         © 견우 S2 퇴근
       </footer>
 
