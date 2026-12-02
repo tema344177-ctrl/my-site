@@ -43,7 +43,7 @@ export default function Home() {
                   setSelected(selected === index ? null : index)
                 }
                 aria-expanded={selected === index}
-                className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-white shadow-md transition-all duration-700 sm:h-32 sm:w-32"
+                className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full shadow-md transition-all duration-700 sm:h-32 sm:w-32"
               >
                 <Image
                   src={item.img}
@@ -51,8 +51,8 @@ export default function Home() {
                   fill
                   sizes="(max-width: 640px) 80px, 128px"
                   className={`object-cover ${
-                    item.img === "/11.png"
-                      ? "scale-[0.92] translate-y-[3px]"
+                    item.img === "/12.jpg"
+                      ? "scale-[1.08]"
                       : ""
                   }`}
                 />
