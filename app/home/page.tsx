@@ -34,23 +34,8 @@ export default function Home() {
             ))}
           </nav>
         </div>
-      </header>
-
-    
-      <section className="flex h-[70vh] w-full items-center justify-center bg-[#ecdde0] px-6 text-center">
-        <div>
-          <h1 className="font-serif text-6xl italic sm:text-8xl">Soul Society</h1>
-          <p className="mt-4 text-sm text-neutral-600">
-           
-          </p>
-          <Link
-            href="/letters"
-            className="mt-8 inline-block bg-black px-8 py-3 text-sm text-white transition hover:bg-white hover:text-black"
-          >
-            편지 보러가기
-          </Link>
-        </div>
-      </section>
+      </header>\
+      
 
       {/* 카드 줄 */}
       <section className="mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2">
