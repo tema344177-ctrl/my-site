@@ -8,14 +8,14 @@ const menu = [
 ];
 
 const cards = [
-  { href: "/letters", title: "편지", desc: "전하지 못한 마음을 읽어보세요" },
-  { href: "/guestbook", title: "방명록", desc: "발자국을 남겨주세요" },
+  { href: "/letters", title: "편지" },
+  { href: "/guestbook", title: "방명록" },
 ];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
-      {/* 공지 띠 */}
+     
       
 
       {/* 네비게이션 바 */}
@@ -35,7 +35,7 @@ export default function Home() {
           </nav>
         </div>
       </header>\
-      
+
 
       {/* 카드 줄 */}
       <section className="mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2">
@@ -46,7 +46,6 @@ export default function Home() {
             className="group flex aspect-[4/3] flex-col justify-end bg-neutral-100 p-8 transition hover:bg-neutral-200"
           >
             <p className="text-2xl font-semibold">{c.title}</p>
-            <p className="mt-1 text-sm text-neutral-500">{c.desc}</p>
             <span className="mt-6 inline-block w-fit bg-black px-5 py-2 text-xs text-white">
               바로가기
             </span>
