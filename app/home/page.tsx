@@ -28,7 +28,7 @@ export default function Home() {
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
 
        {/* 사진 3개 */}
-<div className="grid w-full grid-cols-3 items-center justify-items-center gap-5 sm:gap-14">
+<div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
   {items.map((item, index) => (
     <div
       key={item.img}
