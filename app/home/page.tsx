@@ -27,47 +27,50 @@ export default function Home() {
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
 
-       {/* 사진 3개 */}
-<div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
-  {items.map((item, index) => (
-    <div
+        {/* 사진 3개 */}
+        <div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
+          {items.map((item, index) => (
+            <div
+              key={item.img}
+              className={`flex w-full justify-center transition-all duration-700 ease-in-out ${
+                selected === null || selected === index
+                  ? "opacity-100 scale-100"
+                  : "pointer-events-none opacity-0 scale-75"
+              }`}
+            >
+              <button
+                onClick={() =>
+                  setSelected(selected === index ? null : index)
+                }
+                aria-expanded={selected === index}
+                className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-white shadow-md transition-all duration-700 sm:h-32 sm:w-32"
+              >
+                <Image
+                  src={item.img}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 80px, 128px"
+                  className={`object-cover ${
+                    item.img === "/11.png"
+                      ? "scale-[0.92] translate-y-[3px]"
+                      : ""
+                  }`}
+                />
+              </button>
+            </div>
+          ))}
+        </div>
 
-    
-      key={item.img}
-      className={`flex w-full justify-center transition-all duration-700 ease-in-out ${
-        selected === null || selected === index
-          ? "opacity-100 scale-100"
-          : "pointer-events-none opacity-0 scale-75"
-      }`}
-    >
-      <button
-        onClick={() =>
-          setSelected(selected === index ? null : index)
-        }
-        aria-expanded={selected === index}
-        className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full shadow-md transition-all duration-700 sm:h-32 sm:w-32"
-      >
-        <Image
-          src={item.img}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 80px, 128px"
-          className="object-cover"
-        />
-      </button>
-    </div>
-  ))}
-</div>
-
-<div className="pointer-events-none fixed bottom-5 right-5 z-10">
-  <Image
-    src="/dnfmzldhfk.png"
-    alt=""
-    width={180}
-    height={180}
-    className="h-auto w-24 object-contain sm:w-40"
-  />
-</div>
+        {/* 우르키오라 */}
+        <div className="pointer-events-none fixed bottom-0 right-0 z-10">
+          <Image
+            src="/dnfmzldhfk.png"
+            alt=""
+            width={180}
+            height={180}
+            className="h-auto w-24 object-contain sm:w-40"
+          />
+        </div>
 
         {/* 부드럽게 열리는 글 */}
         <div
@@ -84,8 +87,6 @@ export default function Home() {
                   ? items[selected].text
                   : ""}
               </p>
-
-            
             </div>
           </div>
         </div>
