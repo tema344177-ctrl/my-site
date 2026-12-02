@@ -61,7 +61,7 @@ export default function Home() {
 
 <div className="pointer-events-none fixed bottom-5 right-5 z-10">
   <Image
-    src="/corner.png"
+    src="/dnfmzldhfk.png"
     alt=""
     width={180}
     height={180}
