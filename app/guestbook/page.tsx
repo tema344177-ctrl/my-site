@@ -22,14 +22,12 @@ async function Entries() {
   `) as Entry[];
 
   return (
-    <ul className="mt-12 space-y-4">
+    <ul className="mt-14 grid gap-6 sm:grid-cols-2">
       {entries.map((e) => (
-        <li key={e.id} className="border border-zinc-800 p-5">
-          <p className="text-sm text-orange-500">{e.name}</p>
-          <p className="mt-2 whitespace-pre-wrap leading-7 text-zinc-200">
-            {e.message}
-          </p>
-          <p className="mt-3 text-xs text-zinc-600">
+        <li key={e.id} className="postit">
+          <p className="f-han text-xl">{e.name}</p>
+          <p className="mt-2 whitespace-pre-wrap leading-7">{e.message}</p>
+          <p className="mt-3 text-xs text-ink/50">
             {new Date(e.created_at).toLocaleString("ko-KR", {
               timeZone: "Asia/Seoul",
             })}
@@ -42,22 +40,30 @@ async function Entries() {
 
 export default function GuestbookPage() {
   return (
-    <main className="min-h-screen bg-black p-8 text-white">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="text-sm text-zinc-500 hover:text-orange-500">
+    <main className="bg-reiatsu min-h-screen px-6 py-12 sm:px-20">
+      <div className="mx-auto max-w-3xl">
+        <Link
+          href="/"
+          className="f-display text-sm tracking-widest text-ink/60 transition hover:text-ink"
+        >
           ← SOUL SOCIETY
         </Link>
-        <h1 className="mt-6 border-l-4 border-orange-500 pl-4 text-3xl font-black tracking-widest">
-          영압 남기기
-        </h1>
 
-        <form action={addEntry} className="mt-10 space-y-3">
+        <header className="mt-10">
+          <p className="f-display inline-block rounded-full border-2 border-ink bg-butter px-4 py-1 text-sm tracking-[0.3em] shadow-[3px_3px_0_var(--ink)]">
+            GUESTBOOK
+          </p>
+          <h1 className="f-han mt-4 text-5xl sm:text-7xl">영압 남기기 💌</h1>
+          <div className="mt-4 h-2 w-24 rounded-full bg-lavender" />
+        </header>
+
+        <form action={addEntry} className="sticker mt-12 space-y-4">
           <input
             name="name"
             placeholder="이름"
             maxLength={20}
             required
-            className="w-full border border-zinc-800 bg-black p-3 outline-none focus:border-orange-500"
+            className="w-full"
           />
           <textarea
             name="message"
@@ -65,18 +71,15 @@ export default function GuestbookPage() {
             maxLength={300}
             required
             rows={4}
-            className="w-full border border-zinc-800 bg-black p-3 outline-none focus:border-orange-500"
+            className="w-full"
           />
-          <button
-            type="submit"
-            className="border border-orange-500 px-8 py-3 tracking-widest text-orange-500 transition hover:bg-orange-500 hover:text-black"
-          >
-            남기기
+          <button type="submit" className="cut f-han text-lg">
+            남기기 ✏️
           </button>
         </form>
 
         <Suspense
-          fallback={<p className="mt-12 text-zinc-600">불러오는 중...</p>}
+          fallback={<p className="mt-14 text-ink/50">불러오는 중...</p>}
         >
           <Entries />
         </Suspense>

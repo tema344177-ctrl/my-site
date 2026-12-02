@@ -16,20 +16,29 @@ export default async function LetterPage({
   if (!letter) notFound();
 
   return (
-    <main className="min-h-screen bg-black p-8 text-white">
+    <main className="bg-reiatsu min-h-screen px-6 py-12 sm:px-20">
       <article className="mx-auto max-w-2xl">
         <Link
           href="/letters"
-          className="text-sm text-zinc-500 hover:text-orange-500"
+          className="f-display text-sm tracking-widest text-ink/60 transition hover:text-ink"
         >
-          ← 전령 목록
+          ← LETTERS
         </Link>
-        <p className="mt-8 text-sm text-orange-500">To. {letter.to}</p>
-        <h1 className="mt-2 text-3xl font-black">{letter.title}</h1>
-        <p className="mt-1 text-sm text-zinc-500">{letter.date}</p>
-        <div className="mt-10 space-y-6 leading-8 text-zinc-200">
+
+        <header className="mt-10">
+          <p className="f-display inline-block rounded-full border-2 border-ink bg-pink px-5 py-1 text-lg tracking-[0.2em] shadow-[3px_3px_0_var(--ink)]">
+            TO. {letter.to}
+          </p>
+          <h1 className="f-han mt-5 text-4xl leading-tight sm:text-6xl">
+            {letter.title}
+          </h1>
+          <p className="mt-3 text-sm text-ink/60">{letter.date}</p>
+          <div className="mt-6 h-2 w-24 rounded-full bg-sky" />
+        </header>
+
+        <div className="letter-paper mt-12">
           {letter.body.split("\n\n").map((paragraph, i) => (
-            <p key={i} className="whitespace-pre-wrap">
+            <p key={i} className="mb-8 whitespace-pre-wrap last:mb-0">
               {paragraph}
             </p>
           ))}
