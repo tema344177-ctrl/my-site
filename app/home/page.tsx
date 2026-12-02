@@ -35,8 +35,8 @@ export default function Home() {
       </main>
 
       {/* 푸터 */}
-      <footer className="border-t border-neutral-200 py-10 text-center text-xs text-neutral-400">
-        © Soul Society
+    <footer className="py-10 text-center text-xs text-neutral-400">
+        © 견우 S2 퇴근
       </footer>
     </div>
   );
