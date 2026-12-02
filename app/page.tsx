@@ -4,7 +4,7 @@ export default function Intro() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-white p-6">
       <Image
-        src="/intro.jpg"
+        src="/intro.png"
         alt="입장하기"
         width={0}
         height={0}
