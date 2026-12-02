@@ -23,10 +23,13 @@ export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
   const [showBubble, setShowBubble] = useState(false);
 
-  return (
-    <div className="flex min-h-screen flex-col bg-black text-neutral-900">
+  return (  <div className="flex min-h-screen flex-col bg-black text-neutral-900">
 
-      <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
+    <div
+  className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
+  style={{ backgroundImage: "url('/background.png')" }}
+>
+</div>
 
         {/* 사진 3개 */}
         <div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
