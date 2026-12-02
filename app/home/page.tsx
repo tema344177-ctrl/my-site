@@ -1,59 +1,40 @@
-
+import Image from "next/image";
 import Link from "next/link";
 
-const menu = [
-  { href: "/home", label: "홈" },
-  { href: "/letters", label: "편지" },
-  { href: "/guestbook", label: "방명록" },
-];
-
-const cards = [
-  { href: "/letters", title: "편지" },
-  { href: "/guestbook", title: "방명록" },
+const items = [
+  { href: "/letters", label: "편지", img: "/intro.png" },
+  { href: "/guestbook", label: "방명록", img: "/intro.png" },
+  { href: "/", label: "처음으로", img: "/intro.png" },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
-     
-      
-
-      {/* 네비게이션 바 */}
-      <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-
-          <nav className="flex gap-8 text-sm">
-            {menu.map((m) => (
-              <Link
-                key={m.href}
-                href={m.href}
-                className="transition hover:text-neutral-500"
-              >
-                {m.label}
-              </Link>
-            ))}
-          </nav>
+    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+      {/* 중앙 동그란 사진 3개 */}
+      <main className="flex flex-1 items-center justify-center px-6 py-16">
+        <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14">
+          {items.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="group flex flex-col items-center gap-4"
+            >
+              <div className="relative h-40 w-40 overflow-hidden rounded-full shadow-md transition duration-300 group-hover:scale-105 sm:h-52 sm:w-52">
+                <Image
+                  src={item.img}
+                  alt={item.label}
+                  fill
+                  sizes="208px"
+                  className="object-cover"
+                />
+              </div>
+              <span className="text-sm tracking-widest">{item.label}</span>
+            </Link>
+          ))}
         </div>
-      </header>\
+      </main>
 
-
-      {/* 카드 줄 */}
-      <section className="mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2">
-        {cards.map((c) => (
-          <Link
-            key={c.href}
-            href={c.href}
-            className="group flex aspect-[4/3] flex-col justify-end bg-neutral-100 p-8 transition hover:bg-neutral-200"
-          >
-            <p className="text-2xl font-semibold">{c.title}</p>
-            <span className="mt-6 inline-block w-fit bg-black px-5 py-2 text-xs text-white">
-              바로가기
-            </span>
-          </Link>
-        ))}
-      </section>
-
-      {/* 푸터 */}
+    {/* 푸터 */}
       <footer className="border-t border-neutral-200 py-10 text-center text-xs text-neutral-400">
         © Soul Society
       </footer>
