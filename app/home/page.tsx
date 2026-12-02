@@ -21,6 +21,7 @@ const items = [
 
 export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
+  const [showBubble, setShowBubble] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col bg-black text-neutral-900">
@@ -57,18 +58,45 @@ export default function Home() {
           ))}
         </div>
 
-        {/* 우르키오라 */}
-        <div className="pointer-events-none fixed bottom-0 right-0 z-10">
-          <Image
-            src="/dnfmzldhfk.png"
-            alt=""
-            width={180}
-            height={180}
-            className="h-auto w-24 object-contain sm:w-40"
-          />
+        {/* 캐릭터와 말풍선 */}
+        <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
+
+          {/* 말풍선 */}
+          <div
+            className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
+              showBubble
+                ? "translate-y-0 scale-100 opacity-100"
+                : "pointer-events-none translate-y-4 scale-75 opacity-0"
+            }`}
+          >
+            <div className="relative rounded-2xl bg-white px-5 py-4 text-sm leading-7 text-neutral-800 shadow-xl sm:text-base">
+              이것이 마음인가......
+              <br />
+              
+
+              {/* 말풍선 꼬리 */}
+              <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 bg-white" />
+            </div>
+          </div>
+
+          {/* 캐릭터 */}
+          <button
+            onClick={() => setShowBubble(!showBubble)}
+            aria-label="캐릭터 말풍선 열기"
+            aria-expanded={showBubble}
+            className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+          >
+            <Image
+              src="/dnfmzldhfk.png"
+              alt="캐릭터"
+              width={180}
+              height={180}
+              className="h-auto w-24 object-contain sm:w-40"
+            />
+          </button>
         </div>
 
-        {/* 부드럽게 열리는 글 */}
+        {/* 사진 클릭 시 나타나는 글 */}
         <div
           className={`grid w-full max-w-xl transition-all duration-700 ease-in-out ${
             selected !== null
@@ -79,9 +107,7 @@ export default function Home() {
           <div className="overflow-hidden">
             <div className="rounded-2xl bg-neutral-50 px-6 py-10 text-center shadow-sm sm:px-10">
               <p className="whitespace-pre-line text-sm leading-8 tracking-wide text-neutral-700">
-                {selected !== null
-                  ? items[selected].text
-                  : ""}
+                {selected !== null ? items[selected].text : ""}
               </p>
             </div>
           </div>
