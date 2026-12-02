@@ -31,6 +31,8 @@ export default function Home() {
 <div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
   {items.map((item, index) => (
     <div
+
+    
       key={item.img}
       className={`flex w-full justify-center transition-all duration-700 ease-in-out ${
         selected === null || selected === index
@@ -55,6 +57,16 @@ export default function Home() {
       </button>
     </div>
   ))}
+</div>
+
+<div className="pointer-events-none fixed bottom-5 right-5 z-10">
+  <Image
+    src="/corner.png"
+    alt=""
+    width={180}
+    height={180}
+    className="h-auto w-24 object-contain sm:w-40"
+  />
 </div>
 
         {/* 부드럽게 열리는 글 */}
