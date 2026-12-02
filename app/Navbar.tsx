@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/home", label: "홈 🏠", color: "bg-butter" },
-  { href: "/letters", label: "편지 💌", color: "bg-pink" },
-  { href: "/guestbook", label: "방명록 ✏️", color: "bg-sky" },
+  { href: "/home", label: "홈", color: "bg-butter" },
+  { href: "/letters", label: "편지", color: "bg-pink" },
+  { href: "/guestbook", label: "방명록", color: "bg-sky" },
 ];
 
 export default function Navbar() {
