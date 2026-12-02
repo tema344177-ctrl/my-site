@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const items = [
-  { href: "/letters", img: "/intro.png" },
+  { href: "/letters", img: "/12.png" },
   { href: "/guestbook", img: "/intro.png" },
-  { href: "/", img: "/intro.png" },
+  { href: "/", img: "/11.jpg" },
 ];
 
 export default function Home() {
