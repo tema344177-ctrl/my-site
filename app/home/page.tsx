@@ -45,7 +45,13 @@ export default function Home() {
                 aria-expanded={selected === index}
                 className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full shadow-md transition-all duration-700 sm:h-32 sm:w-32"
               >
-           
+                <Image
+                  src={item.img}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 80px, 128px"
+                  className="object-cover"
+                />
               </button>
             </div>
           ))}
