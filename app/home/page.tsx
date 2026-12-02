@@ -5,7 +5,7 @@ import Link from "next/link";
 const items = [
   { href: "/letters", img: "/12.jpg" },
   { href: "/guestbook", img: "/intro.png" },
-  { href: "/", img: "/11.jpg" },
+  { href: "/", img: "/11.png" },
 ];
 
 export default function Home() {
