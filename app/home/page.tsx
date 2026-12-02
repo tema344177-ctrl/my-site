@@ -23,7 +23,7 @@ export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+    <div className="flex min-h-screen flex-col bg-black text-neutral-900">
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
 
