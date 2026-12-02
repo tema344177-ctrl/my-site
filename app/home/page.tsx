@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const items = [
   {
-    img: "/12.jpg",
+    img: "/12.png",
     text: "첫 번째 사진을 클릭했을 때 보여줄 글을 여기에 적어주세요.",
   },
   {
@@ -45,17 +45,7 @@ export default function Home() {
                 aria-expanded={selected === index}
                 className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full shadow-md transition-all duration-700 sm:h-32 sm:w-32"
               >
-                <Image
-                  src={item.img}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 80px, 128px"
-                  className={`object-cover ${
-                    item.img === "/12.jpg"
-                      ? "scale-[1.08]"
-                      : ""
-                  }`}
-                />
+           
               </button>
             </div>
           ))}
