@@ -16,16 +16,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       {/* 공지 띠 */}
-      <div className="bg-black py-2 text-center text-xs text-white">
-        소울 소사이어티에 온 걸 환영해
-      </div>
+      
 
       {/* 네비게이션 바 */}
       <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <Link href="/home" className="text-base font-semibold tracking-[0.25em]">
-            SOUL SOCIETY
-          </Link>
+
           <nav className="flex gap-8 text-sm">
             {menu.map((m) => (
               <Link
@@ -40,12 +36,12 @@ export default function Home() {
         </div>
       </header>
 
-      {/* 단색 배경 히어로 */}
+    
       <section className="flex h-[70vh] w-full items-center justify-center bg-[#ecdde0] px-6 text-center">
         <div>
           <h1 className="font-serif text-6xl italic sm:text-8xl">Soul Society</h1>
           <p className="mt-4 text-sm text-neutral-600">
-            소울 소사이어티에 온 걸 환영해
+           
           </p>
           <Link
             href="/letters"
