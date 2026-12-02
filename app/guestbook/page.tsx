@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { neon } from "@neondatabase/serverless";
 import { connection } from "next/server";
 import { addEntry } from "./actions";
+import Navbar from "../Navbar";
 
 type Entry = {
   id: number;
@@ -42,12 +42,7 @@ export default function GuestbookPage() {
   return (
     <main className="bg-reiatsu min-h-screen px-6 py-12 sm:px-20">
       <div className="mx-auto max-w-3xl">
-        <Link
-          href="/"
-          className="f-display text-sm tracking-widest text-ink/60 transition hover:text-ink"
-        >
-          ← SOUL SOCIETY
-        </Link>
+        <Navbar />
 
         <header className="mt-10">
           <p className="f-display inline-block rounded-full border-2 border-ink bg-butter px-4 py-1 text-sm tracking-[0.3em] shadow-[3px_3px_0_var(--ink)]">
