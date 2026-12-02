@@ -73,12 +73,7 @@ export default function Home() {
                   : ""}
               </p>
 
-              <button
-                onClick={() => setSelected(null)}
-                className="mt-6 text-xs tracking-widest text-neutral-400 transition-colors hover:text-neutral-800"
-              >
-                CLOSE
-              </button>
+            
             </div>
           </div>
         </div>
