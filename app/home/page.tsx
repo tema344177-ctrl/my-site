@@ -27,7 +27,7 @@ export default function Home() {
 
     <div
   className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
-  style={{ backgroundImage: "url('/background.png')" }}
+  style={{ backgroundImage: "url('/mundo.png')" }}
 >
 </div>
 
