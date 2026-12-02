@@ -70,8 +70,9 @@ export default function Home() {
             }`}
           >
             <div className="relative rounded-2xl bg-white px-5 py-4 text-sm leading-7 text-neutral-800 shadow-xl sm:text-base">
-              이것이 마음인가......
+              이 손바닥에 담긴 것이
               <br />
+              500일인가......
               
 
               {/* 말풍선 꼬리 */}
