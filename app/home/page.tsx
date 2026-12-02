@@ -24,26 +24,34 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
 
-        {/* 사진 3개 */}
-        <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14">
+        {/* 사진 영역 */}
+        <div
+          className={`flex w-full items-center justify-center gap-10 transition-all duration-700 ease-in-out ${
+            selected !== null ? "gap-0" : "sm:gap-14"
+          }`}
+        >
           {items.map((item, index) => (
             <button
               key={item.img}
               onClick={() =>
                 setSelected(selected === index ? null : index)
               }
+              className={`flex shrink-0 items-center justify-center transition-all duration-700 ease-in-out ${
+                selected === null
+                  ? "scale-100 opacity-100"
+                  : selected === index
+                    ? "scale-110 opacity-100"
+                    : "pointer-events-none scale-75 opacity-0"
+              }`}
+              style={{
+                width: selected === null ? "auto" : selected === index ? "100%" : "0px",
+              }}
               aria-expanded={selected === index}
-              className="group flex flex-col items-center"
             >
-              <div
-                className={`relative h-28 w-28 overflow-hidden rounded-full shadow-md transition-all duration-500 ease-in-out group-hover:scale-105 sm:h-36 sm:w-36 ${
-                  selected === index
-                    ? "ring-2 ring-neutral-300 ring-offset-4"
-                    : ""
-                }`}
-              >
+              <div className="relative h-28 w-28 overflow-hidden rounded-full shadow-md transition-all duration-700 ease-in-out sm:h-36 sm:w-36">
                 <Image
                   src={item.img}
                   alt=""
@@ -56,7 +64,7 @@ export default function Home() {
           ))}
         </div>
 
-        {/* 부드럽게 펼쳐지는 글 */}
+        {/* 글 영역 */}
         <div
           className={`grid w-full max-w-xl transition-all duration-700 ease-in-out ${
             selected !== null
@@ -65,13 +73,7 @@ export default function Home() {
           }`}
         >
           <div className="overflow-hidden">
-            <div
-              className={`rounded-2xl bg-neutral-50 px-6 py-10 text-center shadow-sm transition-transform duration-700 ease-in-out sm:px-10 ${
-                selected !== null
-                  ? "translate-y-0"
-                  : "-translate-y-4"
-              }`}
-            >
+            <div className="rounded-2xl bg-neutral-50 px-6 py-10 text-center shadow-sm sm:px-10">
               <p className="whitespace-pre-line text-sm leading-8 tracking-wide text-neutral-700">
                 {selected !== null ? items[selected].text : ""}
               </p>
@@ -91,6 +93,7 @@ export default function Home() {
       <footer className="py-10 text-center text-xs text-neutral-400">
         © 견우 S2 퇴근
       </footer>
+
     </div>
   );
 }
