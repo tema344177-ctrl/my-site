@@ -29,14 +29,13 @@ export async function getEntries() {
   }
 }
 
-export async function addEntry(name: string, message: string) {
-  const n = name.trim().slice(0, 20);
+export async function addEntry(message: string) {
   const m = message.trim().slice(0, 300);
-  if (!n || !m) return { ok: false as const, error: "이름과 내용을 적어주세요." };
+  if (!m) return { ok: false as const, error: "내용을 적어주세요." };
 
   try {
     const sql = neon(process.env.DATABASE_URL!);
-    await sql`INSERT INTO guestbook (name, message) VALUES (${n}, ${m})`;
+    await sql`INSERT INTO guestbook (name, message) VALUES (${"익명"}, ${m})`;
     return { ok: true as const };
   } catch (e) {
     return {
