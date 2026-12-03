@@ -17,6 +17,9 @@ type Item = {
   text: string;
 };
 
+// 방명록 말풍선 옆에 붙는 사진 (public 폴더에 있는 파일 이름)
+const AVATAR = "/12.png";
+
 const items: Item[] = [
   {
     label: "게시판",
@@ -37,7 +40,7 @@ const items: Item[] = [
 
 export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
-  const [showBubble, setShowBubble] = useState(false);
+  const [showBubble, setShowBubble] = useState(false); // 우르키오라 말풍선
   const [entries, setEntries] = useState<Entry[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -111,95 +114,126 @@ export default function Home() {
       </header>
 
       <main className="flex flex-1 flex-col items-center px-4 pb-48 pt-4">
-        {/* 탭 클릭 시 나타나는 패널 */}
+        {/* 게시판 / 소개 */}
         <div
           className={`w-full max-w-xl ${
-            selected !== null ? "block" : "hidden"
+            current?.kind === "text" ? "block" : "hidden"
           }`}
         >
           <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
-            {current?.kind === "text" && (
-              <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
-                {current.text}
-              </p>
-            )}
-
-            {current?.kind === "guestbook" && (
-              <div>
-                {/* 캐릭터 + 말풍선 */}
-                <div className="flex items-end gap-3">
-                  <Image
-                    src="/guestbook-char.png"
-                    alt="캐릭터"
-                    width={96}
-                    height={96}
-                    className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
-                  />
-                  <div className="relative mb-3 rounded-2xl bg-neutral-900 px-4 py-2 text-sm text-white">
-                    발자국을 남겨줘!
-                    <div className="absolute -left-1.5 bottom-3 h-3 w-3 rotate-45 bg-neutral-900" />
-                  </div>
-                </div>
-
-                {/* 작성 폼 */}
-                <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-                  <textarea
-                    name="message"
-                    placeholder="남기고 싶은 말"
-                    maxLength={300}
-                    required
-                    rows={3}
-                    className="w-full resize-none rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-black"
-                  />
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="w-full rounded-full bg-black py-2.5 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
-                  >
-                    {sending ? "남기는 중..." : "남기기"}
-                  </button>
-                </form>
-
-                {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
-
-                {/* 글 개수 */}
-                <p className="mt-6 text-xs text-neutral-400">
-                  남겨진 글 {entries.length}개
-                </p>
-
-                {/* 글 목록 (채팅 말풍선) */}
-                <ul className="mt-2 max-h-[40vh] space-y-3 overflow-y-auto pr-1">
-                  {entries.map((e) => (
-                    <li key={e.id} className="flex flex-col items-start">
-                      <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-100 px-4 py-3">
-                        {e.name !== "익명" && (
-                          <p className="text-xs font-semibold text-neutral-500">
-                            {e.name}
-                          </p>
-                        )}
-                        <p className="whitespace-pre-wrap text-sm leading-6 text-neutral-800">
-                          {e.message}
-                        </p>
-                      </div>
-                      <p className="mt-1 pl-2 text-[11px] text-neutral-400">
-                        {new Date(e.created_at).toLocaleString("ko-KR", {
-                          timeZone: "Asia/Seoul",
-                        })}
-                      </p>
-                    </li>
-                  ))}
-                  {entries.length === 0 && !error && (
-                    <li className="py-4 text-center text-sm text-neutral-400">
-                      아직 남겨진 글이 없어요.
-                    </li>
-                  )}
-                </ul>
-              </div>
-            )}
+            <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
+              {current?.kind === "text" ? current.text : ""}
+            </p>
           </div>
         </div>
 
-        {/* 캐릭터와 말풍선 */}
+        {/* 방명록 */}
+        <div
+          className={`w-full max-w-xl ${
+            current?.kind === "guestbook" ? "block" : "hidden"
+          }`}
+        >
+          {/* 입력 */}
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5"
+          >
+            <textarea
+              name="message"
+              placeholder="남기고 싶은 말"
+              maxLength={300}
+              required
+              rows={2}
+              className="w-full resize-none rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-black"
+            />
+            <button
+              type="submit"
+              disabled={sending}
+              className="mt-3 w-full rounded-full bg-black py-2.5 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
+            >
+              {sending ? "남기는 중..." : "남기기"}
+            </button>
+          </form>
+
+          {error && (
+            <p className="mt-3 rounded-lg bg-white/90 px-3 py-2 text-sm text-red-500">
+              {error}
+            </p>
+          )}
+
+          <p className="mt-6 text-xs text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
+            남겨진 글 {entries.length}개
+          </p>
+
+          {/* 글 목록: 사진 + 말풍선 */}
+          <ul className="mt-3 space-y-6">
+            {entries.map((e, i) => {
+              const right = i % 2 === 1;
+              return (
+                <li
+                  key={e.id}
+                  className={`flex items-start gap-3 ${
+                    right ? "flex-row-reverse" : ""
+                  }`}
+                >
+                  {/* 말하는 사진 */}
+                  <Image
+                    src={AVATAR}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 shrink-0 rounded-full object-cover shadow-md ring-2 ring-white"
+                  />
+
+                  <div
+                    className={`flex min-w-0 max-w-[78%] flex-col ${
+                      right ? "items-end" : "items-start"
+                    }`}
+                  >
+                    {/* 말풍선 */}
+                    <div
+                      className={`relative rounded-2xl px-4 py-3 shadow-md ${
+                        right
+                          ? "bg-neutral-900 text-white"
+                          : "bg-white text-neutral-800"
+                      }`}
+                    >
+                      {e.name !== "익명" && (
+                        <p className="text-xs font-semibold opacity-60">
+                          {e.name}
+                        </p>
+                      )}
+                      <p className="whitespace-pre-wrap break-words text-sm leading-6">
+                        {e.message}
+                      </p>
+                      {/* 꼬리 (사진 쪽을 향함) */}
+                      <div
+                        className={`absolute top-4 h-3 w-3 rotate-45 ${
+                          right
+                            ? "-right-1.5 bg-neutral-900"
+                            : "-left-1.5 bg-white"
+                        }`}
+                      />
+                    </div>
+
+                    <p className="mt-2 px-1 text-[11px] text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
+                      {new Date(e.created_at).toLocaleString("ko-KR", {
+                        timeZone: "Asia/Seoul",
+                      })}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+            {entries.length === 0 && !error && (
+              <li className="py-4 text-center text-sm text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">
+                아직 남겨진 글이 없어요.
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {/* 우르키오라 (방명록과 별개) */}
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
           {/* 말풍선 */}
           <div
