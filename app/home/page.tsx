@@ -255,7 +255,7 @@ export default function Home() {
         </div>
 
         {/* 기갈죠 - 누르면 방명록 */}
-        <div className="fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2">
+        <div className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${boardOpen ? "hidden" : ""}`}>
           <button
             onClick={() => toggleWindow("guest")}
             aria-label="방명록 열기"
@@ -273,7 +273,7 @@ export default function Home() {
         </div>
 
         {/* 네루 */}
-        <div className="fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2">
+        <div className={`fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2 ${boardOpen ? "hidden" : ""}`}>
           <Image
             src={CENTER_IMAGE}
             alt="네루"
@@ -284,7 +284,7 @@ export default function Home() {
         </div>
 
         {/* 우르키오라 */}
-        <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
+        <div className={`fixed bottom-0 right-0 z-20 flex flex-col items-end ${boardOpen ? "hidden" : ""}`}>
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
               bubbleOpen
@@ -329,7 +329,7 @@ export default function Home() {
         </div>
 
         {/* 아이젠 - 편지 열기 */}
-        <div className="fixed bottom-0 left-0 z-20">
+       <div className="fixed bottom-0 left-0 z-20">
           <button
             onClick={() => toggleWindow("board")}
             aria-label="편지 열기"
@@ -345,6 +345,16 @@ export default function Home() {
             />
           </button>
         </div>
+
+        {/* 편지 닫기 버튼 */}
+        {boardOpen && (
+          <button
+            onClick={() => setOpenWindow(null)}
+            className="fixed right-5 top-5 z-30 rounded-full bg-white/90 px-4 py-2 text-sm shadow-md hover:bg-white"
+          >
+            닫기 ✕
+          </button>
+        )}
 
       </main>
     </div>
