@@ -87,7 +87,8 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       {/* 네비게이션 바 */}
-      <header className="sticky top-0 z-10 bg-white/80 shadow-sm backdrop-blur">
+            {/* 네비게이션 바 (투명) */}
+      <header className="sticky top-0 z-10 bg-transparent">
         <nav className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 py-3">
           {items.map((item, index) => (
             <button
@@ -96,8 +97,8 @@ export default function Home() {
               aria-expanded={selected === index}
               className={`rounded-full px-5 py-2 text-sm transition ${
                 selected === index
-                  ? "bg-black text-white"
-                  : "text-neutral-700 hover:bg-neutral-200"
+                  ? "bg-white/90 text-black shadow"
+                  : "text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20"
               }`}
             >
               {item.label}
