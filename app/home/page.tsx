@@ -208,8 +208,8 @@ export default function Home() {
                 <Image
                   src="/10.png"
                   alt="우르키오라 뒷면"
-                  width={180}
-                  height={180}
+                  width={380}
+                  height={380}
                   className="h-full w-full object-contain"
                 />
               </div>
