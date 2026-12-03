@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkPassword } from "./actions";
 
-const HINT = "삶이라는 직업에 물에 빠진 서드 임팩트가 와도 너를 화산만큼 사랑해";
+const HINT = "서드 임팩트가 와도 너를 화산만큼 사랑해";
 const LENGTH = 4; // 비밀번호 글자 수 (칸 개수)
 
 export default function Intro() {
@@ -18,7 +18,6 @@ export default function Intro() {
   const [loading, setLoading] = useState(false);
   const [shake, setShake] = useState(false);
 
-  // 사진을 눌러 입력창이 열리면 바로 입력할 수 있게 포커스
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
@@ -85,6 +84,11 @@ export default function Intro() {
             open ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
+          {/* 힌트: 칸 위, 글씨만 */}
+          <p className="text-center text-xs leading-relaxed text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">
+            {HINT}
+          </p>
+
           {/* 칸 (ㅁㅁㅁㅁ) */}
           <div className="relative">
             <div className="flex gap-2">
@@ -102,7 +106,6 @@ export default function Intro() {
               ))}
             </div>
 
-            {/* 실제 입력창 (투명, 칸 위에 겹쳐 있음) */}
             <input
               ref={inputRef}
               type="password"
@@ -117,21 +120,18 @@ export default function Intro() {
               className="absolute inset-0 h-full w-full cursor-text opacity-0"
             />
           </div>
-                  <button
+
+          <button
             type="submit"
             disabled={loading || value.length === 0}
             className="w-full rounded-full bg-white py-2.5 text-sm font-medium text-black transition hover:bg-neutral-200 active:scale-95 disabled:opacity-40"
           >
-            {loading ? "확인 중..." : "확인"}
+            {loading ? "확인 중..." : "입장"}
           </button>
 
-          {/* 힌트: 항상 표시 */}
-          <p className="w-full rounded-xl bg-black px-4 py-3 text-center text-xs leading-relaxed text-white">
-            {HINT}
-          </p>
-
+          {/* 틀렸을 때: 빨간 글씨만 */}
           {error && (
-            <p className="w-full rounded-full bg-red-600 px-3 py-1.5 text-center text-xs text-white">
+            <p className="text-center text-sm font-medium text-red-500 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">
               {error}
             </p>
           )}
