@@ -8,10 +8,8 @@ const LEFT_TEXT = "내가 기갈죠다";
 const LEFT_IMAGE = "/16.png";
 
 export default function Home() {
-  const [open, setOpen] = useState(false); // 오른쪽 캐릭터: 말풍선 + 게시판
+  const [rightOpen, setRightOpen] = useState(false); // 오른쪽 캐릭터: 말풍선만
   const [leftOpen, setLeftOpen] = useState(false); // 왼쪽 사진: 말풍선 + 게시판
-
-  const boardOpen = open || leftOpen;
 
   return (
     <div
@@ -19,10 +17,10 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       <main className="flex flex-1 flex-col items-center px-4 pb-72 pt-10">
-        {/* 게시판 (어느 쪽 사진을 눌러도 열림) */}
+        {/* 게시판 (왼쪽 사진을 눌렀을 때만 열림) */}
         <div
           className={`w-full max-w-xl transition-all duration-500 ease-out ${
-            boardOpen
+            leftOpen
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0"
           }`}
@@ -34,11 +32,11 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 오른쪽 캐릭터 + 말풍선 */}
+        {/* 오른쪽 캐릭터 + 말풍선 (말풍선만) */}
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
-              open
+              rightOpen
                 ? "translate-y-0 scale-100 opacity-100"
                 : "pointer-events-none translate-y-4 scale-75 opacity-0"
             }`}
@@ -52,9 +50,9 @@ export default function Home() {
           </div>
 
           <button
-            onClick={() => setOpen(!open)}
+            onClick={() => setRightOpen(!rightOpen)}
             aria-label="오른쪽 캐릭터"
-            aria-expanded={open}
+            aria-expanded={rightOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
             <Image
@@ -67,7 +65,7 @@ export default function Home() {
           </button>
         </div>
 
-        {/* 왼쪽 사진 + 말풍선 */}
+        {/* 왼쪽 사진 + 말풍선 (게시판도 같이 열림) */}
         <div className="fixed bottom-0 left-0 z-20 flex flex-col items-start">
           <div
             className={`mb-3 ml-4 max-w-[240px] origin-bottom-left transition-all duration-500 ease-out sm:max-w-[300px] ${
