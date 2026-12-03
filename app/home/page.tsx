@@ -1,8 +1,12 @@
+
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
 import { addEntry, getEntries } from "./actions";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import remarkBreaks from "remark-breaks";
 
 type Entry = {
   id: number;
@@ -13,10 +17,9 @@ type Entry = {
 
 type WindowName = "board" | "guest" | "bubble" | null;
 
-const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
 const LEFT_IMAGE = "/9.png";
-const CENTER_IMAGE = "/7.png"; // 네루
-const GUEST_IMAGE = "/8.png"; // 기갈ㅈㅛ
+const CENTER_IMAGE = "/7.png";
+const GUEST_IMAGE = "/8.png";
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -26,17 +29,23 @@ function timeAgo(iso: string) {
   if (hour < 24) return `${hour}시간`;
   const day = Math.floor(hour / 24);
   if (day < 7) return `${day}일`;
-  return new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+  return new Date(iso).toLocaleDateString("ko-KR", {
+    timeZone: "Asia/Seoul",
+  });
 }
 
 export default function Home() {
-  const [openWindow, setOpenWindow] = useState<WindowName>(null); // 게시판/방명록/말풍선 중 하나만
+  const [openWindow, setOpenWindow] = useState<WindowName>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  const [letter, setLetter] = useState("");
+  const [letterError, setLetterError] = useState("");
+
   async function load() {
     const res = await getEntries();
+
     if (res.ok) {
       setEntries(res.entries);
       setError("");
@@ -45,23 +54,49 @@ export default function Home() {
     }
   }
 
+  async function loadLetter() {
+    try {
+      const res = await fetch("/api/letter", {
+        cache: "no-store",
+      });
+
+      if (!res.ok) {
+        throw new Error("편지를 불러오지 못했어요.");
+      }
+
+      const data = await res.json();
+      setLetter(data.content);
+      setLetterError("");
+    } catch {
+      setLetterError("편지를 불러오지 못했어요. 파일 위치를 확인해 주세요.");
+    }
+  }
+
   function toggleWindow(name: Exclude<WindowName, null>) {
     if (openWindow === name) {
-      setOpenWindow(null); 
+      setOpenWindow(null);
       return;
     }
-    setOpenWindow(name); // 다른 걸 누르면 기존 것은 자동으로 닫힘
+
+    setOpenWindow(name);
+
     if (name === "guest") load();
+    if (name === "board") loadLetter();
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const form = e.currentTarget;
-    const message = String(new FormData(form).get("message") ?? "");
+    const message = String(
+      new FormData(form).get("message") ?? ""
+    );
 
     setSending(true);
+
     try {
       const res = await addEntry(message);
+
       if (!res.ok) {
         setError("남기기 실패: " + res.error);
       } else {
@@ -85,19 +120,92 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       <main className="flex flex-1 flex-col items-center gap-4 px-4 pb-72 pt-10">
-        {/* 아이젠 */}
+
+        {/* 아이젠 - 편지 게시판 */}
         <div className={`w-full max-w-xl ${boardOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
-            <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
-              {BOARD_TEXT}
-            </p>
+
+            {letterError ? (
+              <p className="py-6 text-center text-sm text-red-500">
+                {letterError}
+              </p>
+            ) : (
+              <article className="text-sm leading-8 tracking-wide text-neutral-700 sm:text-base">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm, remarkBreaks]}
+                  components={{
+                    h1: ({ children }) => (
+                      <h1 className="mb-6 text-center text-2xl font-bold text-neutral-900">
+                        {children}
+                      </h1>
+                    ),
+                    h2: ({ children }) => (
+                      <h2 className="mb-4 mt-8 text-lg font-bold text-neutral-900">
+                        {children}
+                      </h2>
+                    ),
+                    h3: ({ children }) => (
+                      <h3 className="mb-3 mt-6 text-base font-bold text-neutral-900">
+                        {children}
+                      </h3>
+                    ),
+                    p: ({ children }) => (
+                      <p className="mb-5 whitespace-pre-wrap">
+                        {children}
+                      </p>
+                    ),
+                    strong: ({ children }) => (
+                      <strong className="font-bold text-neutral-900">
+                        {children}
+                      </strong>
+                    ),
+                    em: ({ children }) => (
+                      <em className="italic">{children}</em>
+                    ),
+                    blockquote: ({ children }) => (
+                      <blockquote className="my-5 border-l-2 border-neutral-300 pl-4 text-neutral-500">
+                        {children}
+                      </blockquote>
+                    ),
+                    hr: () => (
+                      <hr className="my-7 border-neutral-200" />
+                    ),
+                    ul: ({ children }) => (
+                      <ul className="mb-5 ml-5 list-disc space-y-2">
+                        {children}
+                      </ul>
+                    ),
+                    ol: ({ children }) => (
+                      <ol className="mb-5 ml-5 list-decimal space-y-2">
+                        {children}
+                      </ol>
+                    ),
+                    a: ({ children, href }) => (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 underline"
+                      >
+                        {children}
+                      </a>
+                    ),
+                  }}
+                >
+                  {letter}
+                </ReactMarkdown>
+              </article>
+            )}
+
           </div>
         </div>
 
         {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 px-5 py-4 shadow-lg ring-1 ring-black/5">
-            <p className="text-sm font-semibold">댓글 {entries.length}개</p>
+            <p className="text-sm font-semibold">
+              댓글 {entries.length}개
+            </p>
 
             <form
               onSubmit={handleSubmit}
@@ -111,6 +219,7 @@ export default function Home() {
                 autoComplete="off"
                 className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
               />
+
               <button
                 type="submit"
                 disabled={sending}
@@ -120,7 +229,9 @@ export default function Home() {
               </button>
             </form>
 
-            {error && <p className="mt-3 text-xs text-red-500">{error}</p>}
+            {error && (
+              <p className="mt-3 text-xs text-red-500">{error}</p>
+            )}
 
             <ul className="mt-4 max-h-[40vh] space-y-4 overflow-y-auto pr-1">
               {entries.map((e) => (
@@ -129,15 +240,15 @@ export default function Home() {
                     <span className="mr-2 font-semibold">{e.name}</span>
                     <span className="whitespace-pre-wrap">{e.message}</span>
                   </p>
+
                   <p className="mt-1 text-xs text-neutral-400">
                     {timeAgo(e.created_at)}
                   </p>
                 </li>
               ))}
+
               {entries.length === 0 && !error && (
-                <li className="py-2 text-center text-sm text-neutral-400">
-                  
-                </li>
+                <li className="py-2 text-center text-sm text-neutral-400"></li>
               )}
             </ul>
           </div>
@@ -161,6 +272,7 @@ export default function Home() {
           </button>
         </div>
 
+        {/* 네루 */}
         <div className="fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2">
           <Image
             src={CENTER_IMAGE}
@@ -188,14 +300,13 @@ export default function Home() {
             </div>
           </div>
 
-                    <button
+          <button
             onClick={() => toggleWindow("bubble")}
             aria-label="말풍선 열기"
             aria-expanded={bubbleOpen}
             className="flip-card cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
             <div className={`flip-inner ${bubbleOpen ? "flipped" : ""}`}>
-              {/* 앞면 */}
               <Image
                 src="/dnfmzldhfk.png"
                 alt="우르키오라"
@@ -203,7 +314,7 @@ export default function Home() {
                 height={180}
                 className="flip-face h-auto w-24 object-contain sm:w-40"
               />
-              {/* 뒷면 */}
+
               <div className="flip-face flip-back">
                 <Image
                   src="/10.png"
@@ -215,13 +326,13 @@ export default function Home() {
               </div>
             </div>
           </button>
-          </div>
+        </div>
 
-        {/* 아이젠 */}
+        {/* 아이젠 - 편지 열기 */}
         <div className="fixed bottom-0 left-0 z-20">
           <button
             onClick={() => toggleWindow("board")}
-            aria-label="게시판 열기"
+            aria-label="편지 열기"
             aria-expanded={boardOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
@@ -234,6 +345,7 @@ export default function Home() {
             />
           </button>
         </div>
+
       </main>
     </div>
   );
