@@ -11,6 +11,8 @@ type Entry = {
   created_at: string;
 };
 
+type WindowName = "board" | "guest" | null;
+
 const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
 const LEFT_IMAGE = "/16.png";
 const CENTER_IMAGE = "/7.png"; // 네루
@@ -29,8 +31,7 @@ function timeAgo(iso: string) {
 
 export default function Home() {
   const [rightOpen, setRightOpen] = useState(false); // 오른쪽 캐릭터: 말풍선
-  const [boardOpen, setBoardOpen] = useState(false); // 왼쪽 사진: 게시판
-  const [guestOpen, setGuestOpen] = useState(false); // 원 자리 사진: 방명록
+  const [openWindow, setOpenWindow] = useState<WindowName>(null); // 창은 하나만
   const [entries, setEntries] = useState<Entry[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -45,10 +46,13 @@ export default function Home() {
     }
   }
 
-  function toggleGuest() {
-    const next = !guestOpen;
-    setGuestOpen(next);
-    if (next) load();
+  function toggleWindow(name: Exclude<WindowName, null>) {
+    if (openWindow === name) {
+      setOpenWindow(null); // 같은 걸 또 누르면 닫기
+      return;
+    }
+    setOpenWindow(name); // 다른 걸 누르면 기존 창은 자동으로 닫힘
+    if (name === "guest") load();
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -72,6 +76,9 @@ export default function Home() {
     }
   }
 
+  const boardOpen = openWindow === "board";
+  const guestOpen = openWindow === "guest";
+
   return (
     <div
       className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
@@ -79,13 +86,7 @@ export default function Home() {
     >
       <main className="flex flex-1 flex-col items-center gap-4 px-4 pb-72 pt-10">
         {/* 게시판 (왼쪽 사진) */}
-        <div
-          className={`w-full max-w-xl transition-all duration-500 ease-out ${
-            boardOpen
-              ? "translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-2 opacity-0"
-          } ${boardOpen ? "" : "absolute"}`}
-        >
+        <div className={`w-full max-w-xl ${boardOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
             <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
               {BOARD_TEXT}
@@ -145,7 +146,7 @@ export default function Home() {
         {/* 빨간 원 자리 사진: 누르면 방명록 */}
         <div className="fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2">
           <button
-            onClick={toggleGuest}
+            onClick={() => toggleWindow("guest")}
             aria-label="방명록 열기"
             aria-expanded={guestOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95"
@@ -207,7 +208,7 @@ export default function Home() {
         {/* 왼쪽 사진 (게시판) */}
         <div className="fixed bottom-0 left-0 z-20">
           <button
-            onClick={() => setBoardOpen(!boardOpen)}
+            onClick={() => toggleWindow("board")}
             aria-label="게시판 열기"
             aria-expanded={boardOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
