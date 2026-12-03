@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -28,9 +27,7 @@ export default function Home() {
       className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
-
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-16">
-
         {/* 사진 3개 */}
         <div className="grid w-full max-w-[420px] grid-cols-3 items-center justify-items-center gap-2 sm:gap-6">
           {items.map((item, index) => (
@@ -61,9 +58,8 @@ export default function Home() {
           ))}
         </div>
 
-        {/* 캐릭터와 말풍선 */}
+        {/* 우르키오라 */}
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
-
           {/* 말풍선 */}
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
@@ -76,26 +72,45 @@ export default function Home() {
               이 손바닥에 담긴 것이
               <br />
               500일인가......
-
               {/* 말풍선 꼬리 */}
               <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 bg-white" />
             </div>
           </div>
 
-          {/* 캐릭터 */}
+          {/* 캐릭터 (누르면 뒤집힘) */}
           <button
             onClick={() => setShowBubble(!showBubble)}
-            aria-label="캐릭터 말풍선 열기"
+            aria-label="캐릭터 뒤집기"
             aria-expanded={showBubble}
-            className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            className="relative h-24 w-24 cursor-pointer sm:h-40 sm:w-40 [perspective:800px]"
           >
-            <Image
-              src="/dnfmzldhfk.png"
-              alt="캐릭터"
-              width={180}
-              height={180}
-              className="h-auto w-24 object-contain sm:w-40"
-            />
+            <div
+              className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] ${
+                showBubble ? "[transform:rotateY(180deg)]" : ""
+              }`}
+            >
+              {/* 앞면 */}
+              <div className="absolute inset-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]">
+                <Image
+                  src="/dnfmzldhfk.png"
+                  alt="캐릭터"
+                  fill
+                  sizes="(max-width: 640px) 96px, 160px"
+                  className="object-contain"
+                />
+              </div>
+
+              {/* 뒷면 */}
+              <div className="absolute inset-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <Image
+                  src="/14.jpg"
+                  alt="캐릭터 뒷면"
+                  fill
+                  sizes="(max-width: 640px) 96px, 160px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
           </button>
         </div>
 
@@ -115,14 +130,12 @@ export default function Home() {
             </div>
           </div>
         </div>
-
       </main>
 
       {/* 푸터 */}
       <footer className="py-10 text-center text-xs text-white">
         © 견우 S2 퇴근
       </footer>
-
     </div>
   );
 }
