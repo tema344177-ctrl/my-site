@@ -329,7 +329,7 @@ export default function Home() {
         </div>
 
         {/* 아이젠 - 편지 열기 */}
-       <div className="fixed bottom-0 left-0 z-20">
+        <div className={`fixed bottom-0 left-0 z-20 ${boardOpen ? "hidden" : ""}`}>
           <button
             onClick={() => toggleWindow("board")}
             aria-label="편지 열기"
@@ -347,14 +347,21 @@ export default function Home() {
         </div>
 
         {/* 편지 닫기 버튼 */}
-        {boardOpen && (
-          <button
-            onClick={() => setOpenWindow(null)}
-            className="fixed right-5 top-5 z-30 rounded-full bg-white/90 px-4 py-2 text-sm shadow-md hover:bg-white"
-          >
-            닫기 ✕
-          </button>
-        )}
+       {boardOpen && (
+  <button
+    onClick={() => setOpenWindow(null)}
+    aria-label="편지 닫기"
+    className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
+  >
+    <Image
+      src="/7.png"
+      alt="닫기"
+      width={36}
+      height={36}
+      className="h-9 w-9 object-contain"
+    />
+  </button>
+)}
 
       </main>
     </div>
