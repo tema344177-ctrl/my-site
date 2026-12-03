@@ -62,7 +62,7 @@ export default function Intro() {
             : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
-        <input
+        <input  
           type="password"
           name="password"
           placeholder="비밀번호"
