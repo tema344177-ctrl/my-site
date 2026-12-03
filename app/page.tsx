@@ -1,5 +1,6 @@
 "use client";
 
+
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -36,6 +37,7 @@ export default function Intro() {
       setLoading(false);
     }
   }
+  
 
   return (
     <main className="flex min-h-screen items-center justify-center overflow-hidden bg-white p-6">
