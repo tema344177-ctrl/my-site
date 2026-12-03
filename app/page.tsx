@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkPassword } from "./actions";
 
-const HINT = "삶이라는 직업에 물에 빠진 서드 임팩트가 와도 너를 화산만큼 사랑해";
+const HINT =
+  "삶이라는 직업에 물에 빠진 서드 임팩트가 와도\n너를 화산만큼 사랑해";
 const LENGTH = 4; // 비밀번호 글자 수 (칸 개수)
 
 export default function Intro() {
@@ -58,7 +59,7 @@ export default function Intro() {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             className={`block cursor-pointer transition duration-500 ${
-              open ? "grayscale" : ""
+              open ? "grayscale brightness-50" : ""
             }`}
           >
             <Image
@@ -80,12 +81,12 @@ export default function Intro() {
 
         <form
           onSubmit={handleSubmit}
-          className={`absolute left-1/2 top-1/2 flex w-full max-w-xs -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 px-4 transition-opacity duration-500 ${
+          className={`absolute left-1/2 top-1/2 flex w-full max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 px-4 transition-opacity duration-500 ${
             open ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
           {/* 힌트: 칸 위, 글씨만 */}
-          <p className="text-center text-xs leading-relaxed text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">
+          <p className="whitespace-pre-line text-center text-xs leading-relaxed text-white [text-shadow:0_0_6px_rgba(0,0,0,1),0_0_12px_rgba(0,0,0,0.9)]">
             {HINT}
           </p>
 
@@ -124,14 +125,14 @@ export default function Intro() {
           <button
             type="submit"
             disabled={loading || value.length === 0}
-            className="w-full rounded-full bg-white py-2.5 text-sm font-medium text-black transition hover:bg-neutral-200 active:scale-95 disabled:opacity-40"
+            className="w-full max-w-[16rem] rounded-full bg-white py-2.5 text-sm font-medium text-black transition hover:bg-neutral-200 active:scale-95 disabled:opacity-40"
           >
             {loading ? "확인 중..." : "입장"}
           </button>
 
           {/* 틀렸을 때: 빨간 글씨만 */}
           {error && (
-            <p className="text-center text-sm font-medium text-red-500 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">
+            <p className="text-center text-sm font-medium text-red-500 [text-shadow:0_0_6px_rgba(0,0,0,1),0_0_12px_rgba(0,0,0,0.9)]">
               {error}
             </p>
           )}
