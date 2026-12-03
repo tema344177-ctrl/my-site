@@ -1,237 +1,118 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { addEntry, getEntries } from "./actions";
+import { checkPassword } from "./actions";
 
-type Entry = {
-  id: number;
-  name: string;
-  message: string;
-  created_at: string;
-};
+const HINT = "서드 임팩트가 와도 너를 화산만큼 사랑해";
 
-type Item = {
-  label: string;
-  kind: "text" | "guestbook";
-  text: string;
-};
-
-const items: Item[] = [
-  {
-    label: "게시판",
-    kind: "text",
-    text: "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.",
-  },
-  {
-    label: "소개",
-    kind: "text",
-    text: "두 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.",
-  },
-  {
-    label: "방명록",
-    kind: "guestbook",
-    text: "",
-  },
-];
-
-// 인스타처럼 "3시간", "2일" 형태로 표시
-function timeAgo(iso: string) {
-  const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
-  if (min < 1) return "방금";
-  if (min < 60) return `${min}분`;
-  const hour = Math.floor(min / 60);
-  if (hour < 24) return `${hour}시간`;
-  const day = Math.floor(hour / 24);
-  if (day < 7) return `${day}일`;
-  return new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
-}
-
-export default function Home() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const [showBubble, setShowBubble] = useState(false); // 우르키오라 말풍선
-  const [entries, setEntries] = useState<Entry[]>([]);
-  const [sending, setSending] = useState(false);
+export default function Intro() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
-
-  const current = selected !== null ? items[selected] : null;
-
-  async function load() {
-    const res = await getEntries();
-    if (res.ok) {
-      setEntries(res.entries);
-      setError("");
-    } else {
-      setError("불러오기 실패: " + res.error);
-    }
-  }
-
-  function handleTab(index: number) {
-    if (selected === index) {
-      setSelected(null);
-      return;
-    }
-    setSelected(index);
-    if (items[index].kind === "guestbook") load();
-  }
+  const [loading, setLoading] = useState(false);
+  const [shake, setShake] = useState(false);
+  const [showHint, setShowHint] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const message = String(data.get("message") ?? "");
+    const password = String(new FormData(e.currentTarget).get("password") ?? "");
 
-    setSending(true);
+    setLoading(true);
+    setError("");
     try {
-      const res = await addEntry(message);
-      if (!res.ok) {
-        setError("남기기 실패: " + res.error);
+      const res = await checkPassword(password);
+      if (res.ok) {
+        router.push("/home");
       } else {
-        form.reset();
-        await load();
+        setError(res.error);
+        setShake(false);
+        requestAnimationFrame(() => setShake(true));
       }
     } catch {
-      setError("서버와 통신하지 못했어요.");
+      setError("잠시 후 다시 시도해주세요.");
     } finally {
-      setSending(false);
+      setLoading(false);
     }
   }
 
   return (
-    <div
-      className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
-      style={{ backgroundImage: "url('/mundo.png')" }}
-    >
-      {/* 네비게이션 바 (투명) */}
-      <header className="sticky top-0 z-10 bg-transparent">
-        <nav className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 py-3">
-          {items.map((item, index) => (
-            <button
-              key={item.label}
-              onClick={() => handleTab(index)}
-              aria-expanded={selected === index}
-              className={`rounded-full px-5 py-2 text-sm transition ${
-                selected === index
-                  ? "bg-white/90 text-black shadow"
-                  : "text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </header>
-
-      <main className="flex flex-1 flex-col items-center px-4 pb-48 pt-4">
-        {/* 게시판 / 소개 */}
+    <main className="flex min-h-screen items-center justify-center overflow-hidden bg-white p-6">
+      <div className="relative">
+        {/* 사진 (흑백 + 흔들림) */}
         <div
-          className={`w-full max-w-xl ${
-            current?.kind === "text" ? "block" : "hidden"
-          }`}
+          className={shake ? "shake" : ""}
+          onAnimationEnd={() => setShake(false)}
         >
-          <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
-            <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
-              {current?.kind === "text" ? current.text : ""}
-            </p>
-          </div>
-        </div>
-
-        {/* 방명록 (인스타 댓글 스타일) */}
-        <div
-          className={`w-full max-w-xl ${
-            current?.kind === "guestbook" ? "block" : "hidden"
-          }`}
-        >
-          <div className="rounded-3xl bg-white/90 px-5 py-4 shadow-lg ring-1 ring-black/5">
-            <p className="text-sm font-semibold">댓글 {entries.length}개</p>
-
-            {/* 한 줄 입력 */}
-            <form
-              onSubmit={handleSubmit}
-              className="mt-3 flex items-center gap-3 border-b border-neutral-200 pb-3"
-            >
-              <input
-                name="message"
-                placeholder="댓글 달기..."
-                maxLength={300}
-                required
-                autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
-              />
-              <button
-                type="submit"
-                disabled={sending}
-                className="shrink-0 text-sm font-semibold text-black transition hover:text-neutral-500 disabled:opacity-40"
-              >
-                {sending ? "..." : "게시"}
-              </button>
-            </form>
-
-            {error && <p className="mt-3 text-xs text-red-500">{error}</p>}
-
-            {/* 댓글 목록: 한 줄씩 */}
-            <ul className="mt-4 max-h-[50vh] space-y-4 overflow-y-auto pr-1">
-              {entries.map((e) => (
-                <li key={e.id}>
-                  <p className="break-words text-sm leading-5">
-                    <span className="mr-2 font-semibold">{e.name}</span>
-                    <span className="whitespace-pre-wrap">{e.message}</span>
-                  </p>
-                  <p className="mt-1 text-xs text-neutral-400">
-                    {timeAgo(e.created_at)}
-                  </p>
-                </li>
-              ))}
-              {entries.length === 0 && !error && (
-                <li className="py-2 text-center text-sm text-neutral-400">
-                  아직 댓글이 없어요.
-                </li>
-              )}
-            </ul>
-          </div>
-        </div>
-
-        {/* 우르키오라 (방명록과 별개) */}
-        <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
-          {/* 말풍선 */}
-          <div
-            className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
-              showBubble
-                ? "translate-y-0 scale-100 opacity-100"
-                : "pointer-events-none translate-y-4 scale-75 opacity-0"
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            className={`block cursor-pointer transition duration-500 ${
+              open ? "grayscale" : ""
             }`}
           >
-            <div className="relative rounded-2xl bg-white px-5 py-4 text-sm leading-7 text-neutral-800 shadow-xl sm:text-base">
-              이 손바닥에 담긴 것이
-              <br />
-              500일인가......
-              {/* 말풍선 꼬리 */}
-              <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 bg-white" />
-            </div>
-          </div>
-
-          {/* 캐릭터 */}
-          <button
-            onClick={() => setShowBubble(!showBubble)}
-            aria-label="캐릭터 말풍선 열기"
-            aria-expanded={showBubble}
-            className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
-          >
             <Image
-              src="/dnfmzldhfk.png"
-              alt="캐릭터"
-              width={180}
-              height={180}
-              className="h-auto w-24 object-contain sm:w-40"
+              src="/intro.png"
+              alt=""
+              width={0}
+              height={0}
+              sizes="100vw"
+              priority
+              style={{
+                width: "auto",
+                height: "auto",
+                maxWidth: "90vw",
+                maxHeight: "80vh",
+              }}
             />
           </button>
         </div>
-      </main>
 
-      {/* 푸터 */}
-      <footer className="py-10 text-center text-xs text-white">
-        © 견우 S2 퇴근
-      </footer>
-    </div>
+        {/* 비밀번호 입력창 (사진 정중앙) */}
+        <form
+          onSubmit={handleSubmit}
+          className={`absolute left-1/2 top-1/2 flex w-full max-w-[16rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 px-4 transition-opacity duration-500 ${
+            open ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
+          <input
+            type="password"
+            name="password"
+            placeholder="비밀번호"
+            autoComplete="off"
+            required
+            className="w-full rounded-full border border-neutral-300 bg-white/90 px-5 py-2.5 text-center text-sm outline-none transition focus:border-black"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-full bg-black py-2.5 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
+          >
+            {loading ? "확인 중..." : "입장"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowHint(!showHint)}
+            className="text-xs text-white underline drop-shadow"
+          >
+            {showHint ? "힌트 닫기" : "힌트 보기"}
+          </button>
+
+          {showHint && (
+            <p className="rounded-lg bg-white/90 px-3 py-1.5 text-xs text-neutral-700">
+              {HINT}
+            </p>
+          )}
+          {error && (
+            <p className="rounded-lg bg-white/90 px-3 py-1.5 text-xs text-red-500">
+              {error}
+            </p>
+          )}
+        </form>
+      </div>
+    </main>
   );
 }
