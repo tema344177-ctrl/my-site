@@ -14,7 +14,7 @@ type Entry = {
 type WindowName = "board" | "guest" | "bubble" | null;
 
 const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
-const LEFT_IMAGE = "/16.png";
+const LEFT_IMAGE = "/9.png";
 const CENTER_IMAGE = "/7.png"; // 네루
 const GUEST_IMAGE = "/8.png"; // 기갈ㅈㅛ
 
@@ -47,7 +47,7 @@ export default function Home() {
 
   function toggleWindow(name: Exclude<WindowName, null>) {
     if (openWindow === name) {
-      setOpenWindow(null); // 같은 걸 또 누르면 닫기
+      setOpenWindow(null); 
       return;
     }
     setOpenWindow(name); // 다른 걸 누르면 기존 것은 자동으로 닫힘
@@ -85,7 +85,7 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       <main className="flex flex-1 flex-col items-center gap-4 px-4 pb-72 pt-10">
-        {/* 게시판 (왼쪽 사진) */}
+        {/* 아이젠 */}
         <div className={`w-full max-w-xl ${boardOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
             <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
@@ -94,7 +94,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 방명록 (원 자리 사진) */}
+        {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 px-5 py-4 shadow-lg ring-1 ring-black/5">
             <p className="text-sm font-semibold">댓글 {entries.length}개</p>
@@ -136,14 +136,14 @@ export default function Home() {
               ))}
               {entries.length === 0 && !error && (
                 <li className="py-2 text-center text-sm text-neutral-400">
-                  아직 댓글이 없어요.
+                  
                 </li>
               )}
             </ul>
           </div>
         </div>
 
-        {/* 빨간 원 자리 사진: 누르면 방명록 */}
+        {/* 기갈죠 - 누르면 방명록 */}
         <div className="fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2">
           <button
             onClick={() => toggleWindow("guest")}
@@ -172,7 +172,7 @@ export default function Home() {
           />
         </div>
 
-        {/* 오른쪽 캐릭터 + 말풍선 */}
+        {/* 우르키오라 */}
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
@@ -205,7 +205,7 @@ export default function Home() {
           </button>
         </div>
 
-        {/* 왼쪽 사진 (게시판) */}
+        {/* 아이젠 */}
         <div className="fixed bottom-0 left-0 z-20">
           <button
             onClick={() => toggleWindow("board")}
