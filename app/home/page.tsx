@@ -44,7 +44,7 @@ export default function Home() {
 
   const current = selected !== null ? items[selected] : null;
 
-    async function load() {
+  async function load() {
     const res = await getEntries();
     if (res.ok) {
       setEntries(res.entries);
@@ -63,7 +63,7 @@ export default function Home() {
     if (items[index].kind === "guestbook") load();
   }
 
-     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -90,8 +90,7 @@ export default function Home() {
       className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
-      {/* 네비게이션 바 */}
-            {/* 네비게이션 바 (투명) */}
+      {/* 네비게이션 바 (투명) */}
       <header className="sticky top-0 z-10 bg-transparent">
         <nav className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 py-3">
           {items.map((item, index) => (
@@ -111,72 +110,92 @@ export default function Home() {
         </nav>
       </header>
 
-      <main className="flex flex-1 flex-col items-center px-4 pb-48 pt-10">
+      <main className="flex flex-1 flex-col items-center px-4 pb-48 pt-4">
         {/* 탭 클릭 시 나타나는 패널 */}
         <div
-          className={`grid w-full max-w-xl transition-all duration-700 ease-in-out ${
-            selected !== null
-              ? "grid-rows-[1fr] opacity-100"
-              : "grid-rows-[0fr] opacity-0"
+          className={`w-full max-w-xl ${
+            selected !== null ? "block" : "hidden"
           }`}
         >
-          <div className="overflow-hidden">
-            <div className="rounded-2xl bg-white/90 px-6 py-8 shadow-sm sm:px-8">
-              {current?.kind === "text" && (
-                <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
-                  {current.text}
+          <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
+            {current?.kind === "text" && (
+              <p className="whitespace-pre-line text-center text-sm leading-8 tracking-wide text-neutral-700">
+                {current.text}
+              </p>
+            )}
+
+            {current?.kind === "guestbook" && (
+              <div>
+                {/* 캐릭터 + 말풍선 */}
+                <div className="flex items-end gap-3">
+                  <Image
+                    src="/guestbook-char.png"
+                    alt="캐릭터"
+                    width={96}
+                    height={96}
+                    className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
+                  />
+                  <div className="relative mb-3 rounded-2xl bg-neutral-900 px-4 py-2 text-sm text-white">
+                    발자국을 남겨줘!
+                    <div className="absolute -left-1.5 bottom-3 h-3 w-3 rotate-45 bg-neutral-900" />
+                  </div>
+                </div>
+
+                {/* 작성 폼 */}
+                <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+                  <textarea
+                    name="message"
+                    placeholder="남기고 싶은 말"
+                    maxLength={300}
+                    required
+                    rows={3}
+                    className="w-full resize-none rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-black"
+                  />
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="w-full rounded-full bg-black py-2.5 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
+                  >
+                    {sending ? "남기는 중..." : "남기기"}
+                  </button>
+                </form>
+
+                {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+
+                {/* 글 개수 */}
+                <p className="mt-6 text-xs text-neutral-400">
+                  남겨진 글 {entries.length}개
                 </p>
-              )}
 
-              {current?.kind === "guestbook" && (
-                <div>
-                  {/* 작성 폼 */}
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                  
-                    <textarea
-                      name="message"
-                      placeholder="하고 싶은 말이 있는가"
-                      maxLength={300}
-                      required
-                      rows={3}
-                      className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-black"
-                    />
-                    <button
-                      type="submit"
-                      disabled={sending}
-                      className="rounded-full bg-black px-6 py-2 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
-                    >
-                      {sending ? "남기는 중..." : "남기기"}
-                    </button>
-                  </form>
-
-                  {error && (
-                    <p className="mt-3 text-sm text-red-500">{error}</p>
-                  )}
-
-                  {/* 글 목록 */}
-                  <ul className="mt-6 max-h-[40vh] space-y-3 overflow-y-auto">
-                    {entries.map((e) => (
-                      <li
-                        key={e.id}
-                        className="rounded-xl bg-neutral-50 px-4 py-3"
-                      >
-                        <p className="text-sm font-semibold">{e.name}</p>
-                        <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-neutral-700">
+                {/* 글 목록 (채팅 말풍선) */}
+                <ul className="mt-2 max-h-[40vh] space-y-3 overflow-y-auto pr-1">
+                  {entries.map((e) => (
+                    <li key={e.id} className="flex flex-col items-start">
+                      <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-100 px-4 py-3">
+                        {e.name !== "익명" && (
+                          <p className="text-xs font-semibold text-neutral-500">
+                            {e.name}
+                          </p>
+                        )}
+                        <p className="whitespace-pre-wrap text-sm leading-6 text-neutral-800">
                           {e.message}
                         </p>
-                        <p className="mt-2 text-xs text-neutral-400">
-                          {new Date(e.created_at).toLocaleString("ko-KR", {
-                            timeZone: "Asia/Seoul",
-                          })}
-                        </p>
-                      </li>
-                    ))}
-                  
-                  </ul>
-                </div>
-              )}
-            </div>
+                      </div>
+                      <p className="mt-1 pl-2 text-[11px] text-neutral-400">
+                        {new Date(e.created_at).toLocaleString("ko-KR", {
+                          timeZone: "Asia/Seoul",
+                        })}
+                      </p>
+                    </li>
+                  ))}
+                  {entries.length === 0 && !error && (
+                    <li className="py-4 text-center text-sm text-neutral-400">
+                      아직 남겨진 글이 없어요.
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
