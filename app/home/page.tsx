@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
-const LEFT_TEXT = "내가 기갈죠다"";
+const LEFT_TEXT = "내가 기갈죠다";
 const LEFT_IMAGE = "16.png"; 
 
 export default function Home() {
