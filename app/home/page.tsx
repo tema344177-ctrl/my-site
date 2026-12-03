@@ -11,12 +11,12 @@ type Entry = {
   created_at: string;
 };
 
-type WindowName = "board" | "guest" | null;
+type WindowName = "board" | "guest" | "bubble" | null;
 
 const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
 const LEFT_IMAGE = "/16.png";
 const CENTER_IMAGE = "/7.png"; // 네루
-const GUEST_IMAGE = "/8.png"; // 기갈죠
+const GUEST_IMAGE = "/8.png"; // 기갈ㅈㅛ
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -30,8 +30,7 @@ function timeAgo(iso: string) {
 }
 
 export default function Home() {
-  const [rightOpen, setRightOpen] = useState(false); // 오른쪽 캐릭터: 말풍선
-  const [openWindow, setOpenWindow] = useState<WindowName>(null); // 창은 하나만
+  const [openWindow, setOpenWindow] = useState<WindowName>(null); // 게시판/방명록/말풍선 중 하나만
   const [entries, setEntries] = useState<Entry[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -51,7 +50,7 @@ export default function Home() {
       setOpenWindow(null); // 같은 걸 또 누르면 닫기
       return;
     }
-    setOpenWindow(name); // 다른 걸 누르면 기존 창은 자동으로 닫힘
+    setOpenWindow(name); // 다른 걸 누르면 기존 것은 자동으로 닫힘
     if (name === "guest") load();
   }
 
@@ -78,6 +77,7 @@ export default function Home() {
 
   const boardOpen = openWindow === "board";
   const guestOpen = openWindow === "guest";
+  const bubbleOpen = openWindow === "bubble";
 
   return (
     <div
@@ -176,7 +176,7 @@ export default function Home() {
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
-              rightOpen
+              bubbleOpen
                 ? "translate-y-0 scale-100 opacity-100"
                 : "pointer-events-none translate-y-4 scale-75 opacity-0"
             }`}
@@ -190,9 +190,9 @@ export default function Home() {
           </div>
 
           <button
-            onClick={() => setRightOpen(!rightOpen)}
-            aria-label="오른쪽 캐릭터"
-            aria-expanded={rightOpen}
+            onClick={() => toggleWindow("bubble")}
+            aria-label="말풍선 열기"
+            aria-expanded={bubbleOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
             <Image
