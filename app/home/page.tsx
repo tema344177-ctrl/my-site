@@ -5,11 +5,13 @@ import { useState } from "react";
 
 const BOARD_TEXT = "첫 번째 탭을 클릭했을 때 보여줄 글을 여기에 적어주세요.";
 const LEFT_TEXT = "내가 기갈죠다";
-const LEFT_IMAGE = "16.png"; 
+const LEFT_IMAGE = "/16.png";
 
 export default function Home() {
-  const [open, setOpen] = useState(false);
-  const [leftOpen, setLeftOpen] = useState(false);
+  const [open, setOpen] = useState(false); // 오른쪽 캐릭터: 말풍선 + 게시판
+  const [leftOpen, setLeftOpen] = useState(false); // 왼쪽 사진: 말풍선 + 게시판
+
+  const boardOpen = open || leftOpen;
 
   return (
     <div
@@ -17,10 +19,10 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       <main className="flex flex-1 flex-col items-center px-4 pb-72 pt-10">
-        {/* 게시판 (오른쪽 캐릭터 클릭 시 열림) */}
+        {/* 게시판 (어느 쪽 사진을 눌러도 열림) */}
         <div
           className={`w-full max-w-xl transition-all duration-500 ease-out ${
-            open
+            boardOpen
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0"
           }`}
@@ -51,7 +53,7 @@ export default function Home() {
 
           <button
             onClick={() => setOpen(!open)}
-            aria-label="게시판 열기"
+            aria-label="오른쪽 캐릭터"
             aria-expanded={open}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
@@ -76,7 +78,6 @@ export default function Home() {
           >
             <div className="relative rounded-2xl bg-white px-5 py-4 text-sm leading-7 text-neutral-800 shadow-xl sm:text-base">
               {LEFT_TEXT}
-              {/* 말풍선 꼬리 */}
               <div className="absolute -bottom-2 left-8 h-4 w-4 rotate-45 bg-white" />
             </div>
           </div>
@@ -97,8 +98,6 @@ export default function Home() {
           </button>
         </div>
       </main>
-
-    
     </div>
   );
 }
