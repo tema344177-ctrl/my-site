@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkPassword } from "./actions";
 
-const HINT = "서드 임팩트가 와도 너를 화산만큼 사랑해";
+const HINT = "삶이라는 직업에 물에 빠진 서드 임팩트가 와도 너를 화산만큼 사랑해";
 const LENGTH = 4; // 비밀번호 글자 수 (칸 개수)
 
 export default function Intro() {
