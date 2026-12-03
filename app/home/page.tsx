@@ -63,16 +63,15 @@ export default function Home() {
     if (items[index].kind === "guestbook") load();
   }
 
-   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get("name") ?? "");
     const message = String(data.get("message") ?? "");
 
     setSending(true);
     try {
-      const res = await addEntry(name, message);
+      const res = await addEntry(message);
       if (!res.ok) {
         setError("남기기 실패: " + res.error);
       } else {
