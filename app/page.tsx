@@ -127,7 +127,7 @@ export default function Intro() {
             disabled={loading || value.length === 0}
             className="w-full max-w-[16rem] rounded-full bg-white py-2.5 text-sm font-medium text-black transition hover:bg-neutral-200 active:scale-95 disabled:opacity-40"
           >
-            {loading ? "확인 중..." : "입장"}
+            {loading ? "확인 중..." : "확인"}
           </button>
 
           {/* 틀렸을 때: 빨간 글씨만 */}
