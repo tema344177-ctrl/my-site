@@ -12,7 +12,7 @@ export async function checkPassword(password: string): Promise<CheckResult> {
     return { ok: false, error: "서버에 비밀번호가 설정되지 않았어요." };
   }
   if (password !== process.env.SITE_PASSWORD) {
-    return { ok: false, error: "비밀번호가 틀렸어요." };
+    return { ok: false, error: "아닌데?" };
   }
 
   const store = await cookies();
