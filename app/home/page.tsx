@@ -128,16 +128,10 @@ export default function Home() {
                 <div>
                   {/* 작성 폼 */}
                   <form onSubmit={handleSubmit} className="space-y-3">
-                    <input
-                      name="name"
-                      placeholder="이름"
-                      maxLength={20}
-                      required
-                      className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-black"
-                    />
+                  
                     <textarea
                       name="message"
-                      placeholder="남기고 싶은 말"
+                      placeholder="하고 싶은 말이 있는가"
                       maxLength={300}
                       required
                       rows={3}
@@ -174,11 +168,7 @@ export default function Home() {
                         </p>
                       </li>
                     ))}
-                    {entries.length === 0 && !error && (
-                      <li className="py-4 text-center text-sm text-neutral-400">
-                        아직 남겨진 글이 없어요.
-                      </li>
-                    )}
+                  
                   </ul>
                 </div>
               )}
