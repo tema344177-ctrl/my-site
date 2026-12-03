@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { checkPassword } from "./actions";
 
-const HINT = "서드 임팩트가 와도 너를 화산만큼 사랑해";
+const HINT = "삶이라는 직업에 물에 빠진 서드 임팩트가 와도 너를 화산만큼 사랑해";
 const LENGTH = 4; // 비밀번호 글자 수 (칸 개수)
 
 export default function Intro() {
@@ -117,22 +117,24 @@ export default function Intro() {
               className="absolute inset-0 h-full w-full cursor-text opacity-0"
             />
           </div>
-
           <button
             type="submit"
             disabled={loading || value.length === 0}
-            className="w-full rounded-full bg-black py-2.5 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
+            className="w-full rounded-full bg-white py-2.5 text-sm font-medium text-black shadow-lg transition hover:bg-neutral-200 active:scale-95 disabled:opacity-40"
           >
             {loading ? "확인 중..." : "입장"}
           </button>
 
           {/* 힌트: 항상 표시 */}
-          <p className="rounded-lg bg-black/60 px-3 py-2 text-center text-xs leading-relaxed text-white">
-            힌트: {HINT}
-          </p>
+          <div className="w-full rounded-2xl border border-white/30 bg-white/15 px-4 py-3 text-center shadow-lg backdrop-blur-md">
+            <p className="text-[10px] font-semibold tracking-[0.3em] text-white/70">
+              HINT
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-white">{HINT}</p>
+          </div>
 
           {error && (
-            <p className="rounded-lg bg-white/90 px-3 py-1.5 text-xs text-red-500">
+            <p className="w-full rounded-full border border-red-300/40 bg-red-500/70 px-3 py-1.5 text-center text-xs text-white backdrop-blur-sm">
               {error}
             </p>
           )}
