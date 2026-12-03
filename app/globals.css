@@ -28,14 +28,12 @@ body {
   font-family: var(--font-dodum), sans-serif;
 }
 
-/* 제목용 */
 .f-display,
 .f-han {
   font-family: var(--font-jua), var(--font-dodum), sans-serif;
   letter-spacing: 0.02em;
 }
 
-/* 파스텔 구름 번짐 배경 */
 .bg-reiatsu {
   background:
     radial-gradient(circle at 15% 10%, rgba(255, 200, 221, 0.7), transparent 40%),
@@ -45,7 +43,6 @@ body {
     var(--bg);
 }
 
-/* 알약 스티커 버튼 */
 .cut {
   background: var(--pink);
   color: var(--ink);
@@ -66,7 +63,6 @@ body {
   box-shadow: 1px 1px 0 var(--ink);
 }
 
-/* 스티커 카드 */
 .sticker {
   background: #fff;
   border: 2px solid var(--ink);
@@ -75,7 +71,6 @@ body {
   padding: 1.25rem;
 }
 
-/* 방명록 포스트잇 */
 .postit {
   border: 2px solid var(--ink);
   border-radius: 20px;
@@ -90,7 +85,6 @@ body {
 .postit:nth-child(5n + 5) { background: var(--lavender); transform: rotate(-1.2deg); }
 .postit:hover { transform: rotate(0deg) scale(1.03); }
 
-/* 편지지 */
 .letter-paper {
   font-family: var(--font-melody), var(--font-dodum), sans-serif;
   font-size: 1.25rem;
@@ -109,7 +103,6 @@ body {
   padding: 2rem 1.75rem;
 }
 
-/* 입력창 */
 input,
 textarea {
   background: #fff;
@@ -127,10 +120,44 @@ textarea:focus {
   color: rgba(91, 75, 107, 0.5);
 }
 
-/* 둥실둥실 장식 */
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-4deg); }
   50% { transform: translateY(-14px) rotate(4deg); }
 }
 .float { animation: float 4s ease-in-out infinite; }
 .float-slow { animation: float 6s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-12px); }
+  30% { transform: translateX(10px); }
+  45% { transform: translateX(-8px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+
+.flip-card {
+  perspective: 800px;
+}
+
+.flip-inner {
+  position: relative;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
