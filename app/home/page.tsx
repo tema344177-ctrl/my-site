@@ -188,34 +188,54 @@ export default function Home() {
             </div>
           </div>
 
-                    <button
+                      <button
             onClick={() => toggleWindow("bubble")}
             aria-label="말풍선 열기"
             aria-expanded={bubbleOpen}
-            className="flip-card cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            style={{ perspective: "800px" }}
           >
-            <div className={`flip-inner ${bubbleOpen ? "flipped" : ""}`}>
+            <div
+              className="relative w-24 sm:w-40"
+              style={{
+                transformStyle: "preserve-3d",
+                transformOrigin: "bottom right",
+                transition: "transform 0.7s",
+                transform: bubbleOpen
+                  ? "rotateY(180deg) scale(1.4)"
+                  : "rotateY(0deg) scale(1)",
+              }}
+            >
               {/* 앞면 */}
-              <Image
-                src="/dnfmzldhfk.png"
-                alt="우르키오라"
-                width={180}
-                height={180}
-                className="flip-face h-auto w-24 object-contain sm:w-40"
-              />
+              <div style={{ backfaceVisibility: "hidden" }}>
+                <Image
+                  src="/dnfmzldhfk.png"
+                  alt="우르키오라"
+                  width={180}
+                  height={180}
+                  className="h-auto w-full object-contain"
+                />
+              </div>
               {/* 뒷면 */}
-              <div className="flip-face flip-back">
+              <div
+                className="absolute inset-0"
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                }}
+              >
                 <Image
                   src="/10.png"
                   alt="우르키오라 뒷면"
-                  width={380}
-                  height={380}
+                  width={180}
+                  height={180}
                   className="h-full w-full object-contain"
                 />
               </div>
             </div>
           </button>
-          </div>
+                </div>
+          
 
         {/* 아이젠 */}
         <div className="fixed bottom-0 left-0 z-20">
