@@ -44,12 +44,13 @@ export default function Home() {
 
   const current = selected !== null ? items[selected] : null;
 
-  async function load() {
-    try {
-      setEntries(await getEntries());
+    async function load() {
+    const res = await getEntries();
+    if (res.ok) {
+      setEntries(res.entries);
       setError("");
-    } catch {
-      setError("방명록을 불러오지 못했어요.");
+    } else {
+      setError("불러오기 실패: " + res.error);
     }
   }
 
@@ -62,7 +63,7 @@ export default function Home() {
     if (items[index].kind === "guestbook") load();
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -71,11 +72,15 @@ export default function Home() {
 
     setSending(true);
     try {
-      await addEntry(name, message);
-      form.reset();
-      await load();
+      const res = await addEntry(name, message);
+      if (!res.ok) {
+        setError("남기기 실패: " + res.error);
+      } else {
+        form.reset();
+        await load();
+      }
     } catch {
-      setError("글을 남기지 못했어요. 다시 시도해주세요.");
+      setError("서버와 통신하지 못했어요.");
     } finally {
       setSending(false);
     }
