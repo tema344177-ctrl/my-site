@@ -161,11 +161,10 @@ export default function Home() {
           </button>
         </div>
 
-        {/* 중앙에서 오른쪽으로 치우친 사진 */}
         <div className="fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2">
           <Image
             src={CENTER_IMAGE}
-            alt="중앙 사진"
+            alt="네루"
             width={180}
             height={180}
             className="h-auto w-20 object-contain sm:w-32"
@@ -189,21 +188,34 @@ export default function Home() {
             </div>
           </div>
 
-          <button
+                    <button
             onClick={() => toggleWindow("bubble")}
             aria-label="말풍선 열기"
             aria-expanded={bubbleOpen}
-            className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            className="flip-card cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
-            <Image
-              src="/dnfmzldhfk.png"
-              alt="캐릭터"
-              width={180}
-              height={180}
-              className="h-auto w-24 object-contain sm:w-40"
-            />
+            <div className={`flip-inner ${bubbleOpen ? "flipped" : ""}`}>
+              {/* 앞면 */}
+              <Image
+                src="/dnfmzldhfk.png"
+                alt="우르키오라"
+                width={180}
+                height={180}
+                className="flip-face h-auto w-24 object-contain sm:w-40"
+              />
+              {/* 뒷면 */}
+              <div className="flip-face flip-back">
+                <Image
+                  src="/10.png"
+                  alt="우르키오라 뒷면"
+                  width={180}
+                  height={180}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
           </button>
-        </div>
+          </div>
 
         {/* 아이젠 */}
         <div className="fixed bottom-0 left-0 z-20">
@@ -215,7 +227,7 @@ export default function Home() {
           >
             <Image
               src={LEFT_IMAGE}
-              alt="왼쪽 사진"
+              alt="아이젠"
               width={180}
               height={180}
               className="h-auto w-24 object-contain sm:w-40"
