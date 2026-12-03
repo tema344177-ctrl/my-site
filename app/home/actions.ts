@@ -35,7 +35,7 @@ export async function addEntry(message: string) {
 
   try {
     const sql = neon(process.env.DATABASE_URL!);
-    await sql`INSERT INTO guestbook (name, message) VALUES (${"익명"}, ${m})`;
+    await sql`INSERT INTO guestbook (name, message) VALUES (${"바보"}, ${m})`;
     return { ok: true as const };
   } catch (e) {
     return {
