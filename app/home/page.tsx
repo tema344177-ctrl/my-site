@@ -35,7 +35,6 @@ const items: Item[] = [
   },
 ];
 
-// 인스타처럼 "3시간", "2일" 형태로 표시
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
   if (min < 1) return "방금";
@@ -49,7 +48,7 @@ function timeAgo(iso: string) {
 
 export default function Home() {
   const [selected, setSelected] = useState<number | null>(null);
-  const [showBubble, setShowBubble] = useState(false); // 우르키오라 말풍선
+  const [menuOpen, setMenuOpen] = useState(false); // 캐릭터 클릭 시 메뉴 + 말풍선
   const [entries, setEntries] = useState<Entry[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -73,6 +72,11 @@ export default function Home() {
     }
     setSelected(index);
     if (items[index].kind === "guestbook") load();
+  }
+
+  function handleCharacter() {
+    if (menuOpen) setSelected(null); // 메뉴를 닫을 때 열린 글도 같이 닫기
+    setMenuOpen(!menuOpen);
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -102,27 +106,7 @@ export default function Home() {
       className="flex min-h-screen flex-col text-neutral-900 bg-cover bg-center bg-no-repeat bg-fixed"
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
-      {/* 네비게이션 바 (투명) */}
-      <header className="sticky top-0 z-10 bg-transparent">
-        <nav className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 py-3">
-          {items.map((item, index) => (
-            <button
-              key={item.label}
-              onClick={() => handleTab(index)}
-              aria-expanded={selected === index}
-              className={`rounded-full px-5 py-2 text-sm transition ${
-                selected === index
-                  ? "bg-white/90 text-black shadow"
-                  : "text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </header>
-
-      <main className="flex flex-1 flex-col items-center px-4 pb-48 pt-4">
+      <main className="flex flex-1 flex-col items-center px-4 pb-72 pt-10">
         {/* 게시판 / 소개 */}
         <div
           className={`w-full max-w-xl ${
@@ -136,7 +120,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 방명록 (인스타 댓글 스타일) */}
+        {/* 방명록 */}
         <div
           className={`w-full max-w-xl ${
             current?.kind === "guestbook" ? "block" : "hidden"
@@ -145,7 +129,6 @@ export default function Home() {
           <div className="rounded-3xl bg-white/90 px-5 py-4 shadow-lg ring-1 ring-black/5">
             <p className="text-sm font-semibold">댓글 {entries.length}개</p>
 
-            {/* 한 줄 입력 */}
             <form
               onSubmit={handleSubmit}
               className="mt-3 flex items-center gap-3 border-b border-neutral-200 pb-3"
@@ -169,7 +152,6 @@ export default function Home() {
 
             {error && <p className="mt-3 text-xs text-red-500">{error}</p>}
 
-            {/* 댓글 목록: 한 줄씩 */}
             <ul className="mt-4 max-h-[50vh] space-y-4 overflow-y-auto pr-1">
               {entries.map((e) => (
                 <li key={e.id}>
@@ -191,12 +173,12 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 우르키오라 (방명록과 별개) */}
+        {/* 캐릭터 + 메뉴 + 말풍선 */}
         <div className="fixed bottom-0 right-0 z-20 flex flex-col items-end">
           {/* 말풍선 */}
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
-              showBubble
+              menuOpen
                 ? "translate-y-0 scale-100 opacity-100"
                 : "pointer-events-none translate-y-4 scale-75 opacity-0"
             }`}
@@ -205,16 +187,39 @@ export default function Home() {
               이 손바닥에 담긴 것이
               <br />
               500일인가......
-              {/* 말풍선 꼬리 */}
               <div className="absolute -bottom-2 right-8 h-4 w-4 rotate-45 bg-white" />
             </div>
           </div>
 
+          {/* 메뉴 버튼 (캐릭터 위) */}
+          <div
+            className={`mb-3 mr-4 flex flex-col items-end gap-2 transition-all duration-500 ease-out ${
+              menuOpen
+                ? "translate-y-0 opacity-100"
+                : "pointer-events-none translate-y-4 opacity-0"
+            }`}
+          >
+            {items.map((item, index) => (
+              <button
+                key={item.label}
+                onClick={() => handleTab(index)}
+                aria-expanded={selected === index}
+                className={`rounded-full px-5 py-2 text-sm transition ${
+                  selected === index
+                    ? "bg-white/90 text-black shadow"
+                    : "bg-black/40 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] hover:bg-white/20"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           {/* 캐릭터 */}
           <button
-            onClick={() => setShowBubble(!showBubble)}
-            aria-label="캐릭터 말풍선 열기"
-            aria-expanded={showBubble}
+            onClick={handleCharacter}
+            aria-label="메뉴 열기"
+            aria-expanded={menuOpen}
             className="cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
           >
             <Image
@@ -228,10 +233,7 @@ export default function Home() {
         </div>
       </main>
 
-      {/* 푸터 */}
-      <footer className="py-10 text-center text-xs text-white">
-        © 견우 S2 퇴근
-      </footer>
+   
     </div>
   );
 }
