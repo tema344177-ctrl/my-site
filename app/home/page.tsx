@@ -21,7 +21,7 @@ const LEFT_IMAGE = "/9.png";
 const CENTER_IMAGE = "/7.png";
 const GUEST_IMAGE = "/8.png";
 const AVATAR_IMAGE = "/12.png"; // 퇴근
-const OWNER_AVATAR_IMAGE = "/11.png"; //  견우
+const OWNER_AVATAR_IMAGE = "/11.png"; // 견우
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -232,8 +232,12 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 기갈죠 - 방명록 */}
-        <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
+        {/* 기갈죠 - 방명록 창 (사진보다 앞: z-30) */}
+        <div
+          className={`relative z-30 w-full max-w-xl ${
+            guestOpen ? "block" : "hidden"
+          }`}
+        >
           <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
             {/* 주인 모드 끄기 (내 쿠키가 확인될 때만 보임) */}
             {isOwner && (
@@ -298,11 +302,11 @@ export default function Home() {
 
             {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
 
-            {/* 댓글 목록 (말풍선) */}
+            {/* 댓글 목록 (말풍선, 스크롤 바는 숨김) */}
             <ul className="mt-4 max-h-[45vh] space-y-5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {entries.map((e) => (
                 <li key={e.id}>
-                  {/* 위: 사진 + 이름 (내 댓글은 오른쪽: 사진이 맨 오른쪽, 이름이 그 왼쪽) */}
+                  {/* 위: 사진 + 이름 (내 댓글은 오른쪽) */}
                   <div
                     className={`flex items-center gap-3 ${
                       e.is_owner ? "flex-row-reverse" : ""
@@ -343,8 +347,11 @@ export default function Home() {
         </div>
 
         {/* 기갈죠 - 누르면 방명록 */}
-     <div className={`relative z-30 w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
-
+        <div
+          className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${
+            boardOpen ? "hidden" : ""
+          }`}
+        >
           <button
             onClick={() => toggleWindow("guest")}
             aria-label="방명록 열기"
