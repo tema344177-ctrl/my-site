@@ -285,7 +285,7 @@ export default function Home() {
             >
               <input
                 name="message"
-                placeholder="댓글 달기..."
+                placeholder=" "
                 maxLength={300}
                 required
                 autoComplete="off"
@@ -296,7 +296,7 @@ export default function Home() {
                 disabled={sending}
                 className="shrink-0 rounded-full bg-black px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-40"
               >
-                {sending ? "..." : "게시"}
+                {sending ? "..." : "확인"}
               </button>
             </form>
 
@@ -459,7 +459,7 @@ export default function Home() {
             aria-label="편지 닫기"
             className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
           >
-            <Image
+            <Imagehttps://chusungi.vercel.app
               src="/1.png"
               alt="닫기"
               width={36}
