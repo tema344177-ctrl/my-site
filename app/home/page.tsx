@@ -20,8 +20,8 @@ type WindowName = "board" | "guest" | "bubble" | null;
 const LEFT_IMAGE = "/9.png";
 const CENTER_IMAGE = "/7.png";
 const GUEST_IMAGE = "/8.png";
-const AVATAR_IMAGE = "/12.png"; // 다른 사람 댓글의 동그란 사진
-const OWNER_AVATAR_IMAGE = "/9.png"; // 내 댓글의 동그란 사진 (public 파일명으로 바꾸세요)
+const AVATAR_IMAGE = "/12.png"; // 퇴근
+const OWNER_AVATAR_IMAGE = "/11.png"; //  견우
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -299,7 +299,7 @@ export default function Home() {
             {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
 
             {/* 댓글 목록 (말풍선) */}
-            <ul className="mt-4 max-h-[45vh] space-y-5 overflow-y-auto pr-1">
+            <ul className="mt-4 max-h-[45vh] space-y-5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {entries.map((e) => (
                 <li key={e.id}>
                   {/* 위: 사진 + 이름 (내 댓글은 오른쪽: 사진이 맨 오른쪽, 이름이 그 왼쪽) */}
@@ -343,11 +343,8 @@ export default function Home() {
         </div>
 
         {/* 기갈죠 - 누르면 방명록 */}
-        <div
-          className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${
-            boardOpen ? "hidden" : ""
-          }`}
-        >
+     <div className={`relative z-30 w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
+
           <button
             onClick={() => toggleWindow("guest")}
             aria-label="방명록 열기"
