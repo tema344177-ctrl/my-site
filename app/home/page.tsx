@@ -354,7 +354,7 @@ export default function Home() {
     className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
   >
     <Image
-      src="/7.png"
+      src="/1.png"
       alt="닫기"
       width={36}
       height={36}
