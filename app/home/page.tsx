@@ -254,22 +254,64 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 기갈죠 - 누르면 방명록 */}
-        <div className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${boardOpen ? "hidden" : ""}`}>
-          <button
-            onClick={() => toggleWindow("guest")}
-            aria-label="방명록 열기"
-            aria-expanded={guestOpen}
-            className="cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95"
-          >
-            <Image
-              src={GUEST_IMAGE}
-              alt="방명록"
-              width={120}
-              height={120}
-              className="h-auto w-12 object-contain sm:w-16"
-            />
-          </button>
+              {/* 기갈죠 - 방명록 */}
+        <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
+          <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
+            <p className="mb-3 px-1 text-sm font-semibold">
+              댓글 {entries.length}개
+            </p>
+
+            {/* 입력 카드 */}
+            <form
+              onSubmit={handleSubmit}
+              className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-black/10"
+            >
+              <input
+                name="message"
+                placeholder="댓글 달기..."
+                maxLength={300}
+                required
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
+              />
+              <button
+                type="submit"
+                disabled={sending}
+                className="shrink-0 rounded-full bg-black px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-neutral-700 disabled:opacity-40"
+              >
+                {sending ? "..." : "게시"}
+              </button>
+            </form>
+
+            {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
+
+            {/* 댓글 카드 목록 */}
+            <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
+              {entries.map((e) => (
+                <li
+                  key={e.id}
+                  className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/10"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
+                    {e.name.charAt(0)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-sm font-semibold">
+                        {e.name}
+                      </span>
+                      <span className="shrink-0 text-xs text-neutral-400">
+                        {timeAgo(e.created_at)}
+                      </span>
+                    </div>
+                    <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
+                      {e.message}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* 네루 */}
