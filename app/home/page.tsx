@@ -453,13 +453,14 @@ export default function Home() {
         </div>
 
         {/* 편지 닫기 버튼 */}
+    
         {boardOpen && (
           <button
             onClick={() => setOpenWindow(null)}
             aria-label="편지 닫기"
-            className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
+            className="absolute right-5 top-5 z-30 transition-transform hover:scale-110"
           >
-            <Imagehttps://chusungi.vercel.app
+            <Image
               src="/1.png"
               alt="닫기"
               width={36}
