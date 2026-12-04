@@ -220,8 +220,17 @@ export default function Home() {
                         rel="noopener noreferrer"
                         className="text-blue-600 underline"
                       >
+                        
                         {children}
                       </a>
+                    ),
+                                        img: ({ src, alt }) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={typeof src === "string" ? src : ""}
+                        alt={alt ?? ""}
+                        className="mx-auto my-6 max-h-96 w-auto max-w-full rounded-xl"
+                      />
                     ),
                   }}
                 >
