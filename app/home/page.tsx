@@ -203,9 +203,7 @@ export default function Home() {
         {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
-            <p className="mb-3 px-1 text-sm font-semibold">
-              댓글 {entries.length}개
-            </p>
+       
 
             {/* 입력 카드 */}
             <form
