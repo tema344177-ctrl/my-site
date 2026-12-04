@@ -202,7 +202,7 @@ export default function Home() {
                         {children}
                       </blockquote>
                     ),
-                    hr: () => <hr className="my-7 border-neutral-200" />,
+                    hr: () => <hr className="my-7 border-neutral-600" />,
                     ul: ({ children }) => (
                       <ul className="mb-5 ml-5 list-disc space-y-2">
                         {children}
