@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { addEntry, getEntries } from "./actions";
+import { useEffect, useState } from "react";
+import { addEntry, getEntries, ownerLogin, ownerLogout } from "./actions";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
@@ -12,6 +12,7 @@ type Entry = {
   name: string;
   message: string;
   created_at: string;
+  is_owner: boolean;
 };
 
 type WindowName = "board" | "guest" | "bubble" | null;
@@ -19,7 +20,8 @@ type WindowName = "board" | "guest" | "bubble" | null;
 const LEFT_IMAGE = "/9.png";
 const CENTER_IMAGE = "/7.png";
 const GUEST_IMAGE = "/8.png";
-const AVATAR_IMAGE = "/12.png";
+const AVATAR_IMAGE = "/12.png"; // 다른 사람 댓글의 동그란 사진
+const OWNER_AVATAR_IMAGE = "/9.png"; // 내 댓글의 동그란 사진 (public 파일명으로 바꾸세요)
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -40,14 +42,29 @@ export default function Home() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  const [isOwner, setIsOwner] = useState(false);
+  const [showOwnerLogin, setShowOwnerLogin] = useState(false);
+  const [ownerError, setOwnerError] = useState("");
+
   const [letter, setLetter] = useState("");
   const [letterError, setLetterError] = useState("");
+
+  // 주소 끝에 #owner 가 있을 때만 주인 비밀번호 칸을 보여줌
+  useEffect(() => {
+    function checkHash() {
+      if (window.location.hash === "#owner") setShowOwnerLogin(true);
+    }
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
 
   async function load() {
     const res = await getEntries();
 
     if (res.ok) {
       setEntries(res.entries);
+      setIsOwner(res.isOwner);
       setError("");
     } else {
       setError("불러오기 실패: " + res.error);
@@ -104,6 +121,32 @@ export default function Home() {
     } finally {
       setSending(false);
     }
+  }
+
+  async function handleOwnerLogin(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const password = String(new FormData(form).get("ownerPassword") ?? "");
+
+    try {
+      const res = await ownerLogin(password);
+      if (res.ok) {
+        form.reset();
+        setOwnerError("");
+        setShowOwnerLogin(false);
+        await load();
+      } else {
+        setOwnerError(res.error);
+      }
+    } catch {
+      setOwnerError("서버와 통신하지 못했어요.");
+    }
+  }
+
+  async function handleOwnerLogout() {
+    await ownerLogout();
+    setIsOwner(false);
   }
 
   const boardOpen = openWindow === "board";
@@ -192,6 +235,45 @@ export default function Home() {
         {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
+            {/* 주인 모드 끄기 (내 쿠키가 확인될 때만 보임) */}
+            {isOwner && (
+              <div className="mb-1 flex justify-end px-1">
+                <button
+                  type="button"
+                  onClick={handleOwnerLogout}
+                  className="text-xs text-neutral-500 underline"
+                >
+                  주인 모드 끄기
+                </button>
+              </div>
+            )}
+
+            {/* 주인 비밀번호 (주소에 #owner 가 있을 때만 보임) */}
+            {!isOwner && showOwnerLogin && (
+              <form
+                onSubmit={handleOwnerLogin}
+                className="mb-2 flex items-center gap-2 rounded-2xl bg-neutral-100 px-4 py-2"
+              >
+                <input
+                  type="password"
+                  name="ownerPassword"
+                  placeholder="주인 비밀번호"
+                  autoComplete="off"
+                  required
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 text-xs font-semibold text-black"
+                >
+                  확인
+                </button>
+              </form>
+            )}
+            {ownerError && showOwnerLogin && !isOwner && (
+              <p className="mb-2 px-1 text-xs text-red-500">{ownerError}</p>
+            )}
+
             {/* 입력 */}
             <form
               onSubmit={handleSubmit}
@@ -220,11 +302,15 @@ export default function Home() {
             <ul className="mt-4 max-h-[45vh] space-y-5 overflow-y-auto pr-1">
               {entries.map((e) => (
                 <li key={e.id}>
-                  {/* 위: 동그란 사진 + 이름 */}
-                  <div className="flex items-center gap-3">
+                  {/* 위: 사진 + 이름 (내 댓글은 오른쪽: 사진이 맨 오른쪽, 이름이 그 왼쪽) */}
+                  <div
+                    className={`flex items-center gap-3 ${
+                      e.is_owner ? "flex-row-reverse" : ""
+                    }`}
+                  >
                     <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-neutral-100 ring-1 ring-black/10">
                       <Image
-                        src={AVATAR_IMAGE}
+                        src={e.is_owner ? OWNER_AVATAR_IMAGE : AVATAR_IMAGE}
                         alt=""
                         width={80}
                         height={80}
@@ -239,9 +325,13 @@ export default function Home() {
                     </span>
                   </div>
 
-                  {/* 아래: 말풍선 (꼬리가 왼쪽 위) */}
-                  <div className="relative ml-2 mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm">
-                    <div className="absolute -top-1.5 left-5 h-3 w-3 rotate-45 bg-white" />
+                  {/* 아래: 가로로 넓은 말풍선 (꼬리는 사진 쪽 위) */}
+                  <div className="relative mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm">
+                    <div
+                      className={`absolute -top-1.5 h-3 w-3 rotate-45 bg-white ${
+                        e.is_owner ? "right-3.5" : "left-3.5"
+                      }`}
+                    />
                     <p className="relative break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
                       {e.message}
                     </p>
