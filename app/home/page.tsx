@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -57,9 +56,7 @@ export default function Home() {
 
   async function loadLetter() {
     try {
-      const res = await fetch("/api/letter", {
-        cache: "no-store",
-      });
+      const res = await fetch("/api/letter", { cache: "no-store" });
 
       if (!res.ok) {
         throw new Error("편지를 불러오지 못했어요.");
@@ -89,9 +86,7 @@ export default function Home() {
     e.preventDefault();
 
     const form = e.currentTarget;
-    const message = String(
-      new FormData(form).get("message") ?? ""
-    );
+    const message = String(new FormData(form).get("message") ?? "");
 
     setSending(true);
 
@@ -121,11 +116,9 @@ export default function Home() {
       style={{ backgroundImage: "url('/mundo.png')" }}
     >
       <main className="flex flex-1 flex-col items-center gap-4 px-4 pb-72 pt-10">
-
         {/* 아이젠 - 편지 게시판 */}
         <div className={`w-full max-w-xl ${boardOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 sm:p-8">
-
             {letterError ? (
               <p className="py-6 text-center text-sm text-red-500">
                 {letterError}
@@ -151,9 +144,7 @@ export default function Home() {
                       </h3>
                     ),
                     p: ({ children }) => (
-                      <p className="mb-5 whitespace-pre-wrap">
-                        {children}
-                      </p>
+                      <p className="mb-5 whitespace-pre-wrap">{children}</p>
                     ),
                     strong: ({ children }) => (
                       <strong className="font-bold text-neutral-900">
@@ -168,9 +159,7 @@ export default function Home() {
                         {children}
                       </blockquote>
                     ),
-                    hr: () => (
-                      <hr className="my-7 border-neutral-200" />
-                    ),
+                    hr: () => <hr className="my-7 border-neutral-200" />,
                     ul: ({ children }) => (
                       <ul className="mb-5 ml-5 list-disc space-y-2">
                         {children}
@@ -197,18 +186,16 @@ export default function Home() {
                 </ReactMarkdown>
               </article>
             )}
-
           </div>
         </div>
+
         {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
-       
-
-            {/* 입력 카드 */}
-                       <form
+            {/* 입력 */}
+            <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-3 border-b border-neutral-400 px-1 py-2"
+              className="flex items-center gap-3 px-1 py-2"
             >
               <input
                 name="message"
@@ -216,7 +203,7 @@ export default function Home() {
                 maxLength={300}
                 required
                 autoComplete="off"
-                className="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none ring-0 placeholder:text-neutral-500 focus:outline-none focus:ring-0"
+                className="min-w-0 flex-1 border-0 bg-transparent px-1 py-2 text-sm shadow-none outline-none ring-0 placeholder:text-neutral-500 focus:outline-none focus:ring-0"
               />
               <button
                 type="submit"
@@ -229,14 +216,11 @@ export default function Home() {
 
             {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
 
-            {/* 댓글 카드 목록 */}
-             <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
+            {/* 댓글 목록 (말풍선) */}
+            <ul className="mt-4 max-h-[45vh] space-y-5 overflow-y-auto pr-1">
               {entries.map((e) => (
-                <li
-                  key={e.id}
-                  className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/10"
-                >
-                  {/* 사진, 이름 */}
+                <li key={e.id}>
+                  {/* 위: 동그란 사진 + 이름 */}
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-neutral-100 ring-1 ring-black/10">
                       <Image
@@ -247,19 +231,18 @@ export default function Home() {
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
-                      <span className="truncate text-sm font-semibold">
-                        {e.name}
-                      </span>
-                      <span className="shrink-0 text-xs text-neutral-400">
-                        {timeAgo(e.created_at)}
-                      </span>
-                    </div>
+                    <span className="truncate text-sm font-semibold text-neutral-800">
+                      {e.name}
+                    </span>
+                    <span className="shrink-0 text-xs text-neutral-400">
+                      {timeAgo(e.created_at)}
+                    </span>
                   </div>
 
-                  {/* 아래: 내용 상자 */}
-                  <div className="mt-3 rounded-xl bg-neutral-50 px-4 py-3 ring-1 ring-black/5">
-                    <p className="break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
+                  {/* 아래: 말풍선 (꼬리가 왼쪽 위) */}
+                  <div className="relative ml-2 mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm">
+                    <div className="absolute -top-1.5 left-5 h-3 w-3 rotate-45 bg-white" />
+                    <p className="relative break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
                       {e.message}
                     </p>
                   </div>
@@ -269,9 +252,12 @@ export default function Home() {
           </div>
         </div>
 
-
         {/* 기갈죠 - 누르면 방명록 */}
-        <div className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${boardOpen ? "hidden" : ""}`}>
+        <div
+          className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${
+            boardOpen ? "hidden" : ""
+          }`}
+        >
           <button
             onClick={() => toggleWindow("guest")}
             aria-label="방명록 열기"
@@ -289,7 +275,11 @@ export default function Home() {
         </div>
 
         {/* 네루 */}
-        <div className={`fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2 ${boardOpen ? "hidden" : ""}`}>
+        <div
+          className={`fixed bottom-[12vh] left-[60%] z-10 -translate-x-1/2 ${
+            boardOpen ? "hidden" : ""
+          }`}
+        >
           <Image
             src={CENTER_IMAGE}
             alt="네루"
@@ -300,7 +290,11 @@ export default function Home() {
         </div>
 
         {/* 우르키오라 */}
-        <div className={`fixed bottom-0 right-0 z-20 flex flex-col items-end ${boardOpen ? "hidden" : ""}`}>
+        <div
+          className={`fixed bottom-0 right-0 z-20 flex flex-col items-end ${
+            boardOpen ? "hidden" : ""
+          }`}
+        >
           <div
             className={`mb-3 mr-4 max-w-[240px] origin-bottom-right transition-all duration-500 ease-out sm:max-w-[300px] ${
               bubbleOpen
@@ -345,7 +339,9 @@ export default function Home() {
         </div>
 
         {/* 아이젠 - 편지 열기 */}
-        <div className={`fixed bottom-0 left-0 z-20 ${boardOpen ? "hidden" : ""}`}>
+        <div
+          className={`fixed bottom-0 left-0 z-20 ${boardOpen ? "hidden" : ""}`}
+        >
           <button
             onClick={() => toggleWindow("board")}
             aria-label="편지 열기"
@@ -363,22 +359,21 @@ export default function Home() {
         </div>
 
         {/* 편지 닫기 버튼 */}
-       {boardOpen && (
-  <button
-    onClick={() => setOpenWindow(null)}
-    aria-label="편지 닫기"
-    className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
-  >
-    <Image
-      src="/1.png"
-      alt="닫기"
-      width={36}
-      height={36}
-      className="h-9 w-9 object-contain"
-    />
-  </button>
-)}
-
+        {boardOpen && (
+          <button
+            onClick={() => setOpenWindow(null)}
+            aria-label="편지 닫기"
+            className="fixed right-5 top-5 z-30 transition-transform hover:scale-110"
+          >
+            <Image
+              src="/1.png"
+              alt="닫기"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
+            />
+          </button>
+        )}
       </main>
     </div>
   );
