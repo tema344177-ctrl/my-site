@@ -285,7 +285,7 @@ export default function Home() {
             >
               <input
                 name="message"
-                placeholder=" "
+                placeholder="　"
                 maxLength={300}
                 required
                 autoComplete="off"
