@@ -218,8 +218,9 @@ export default function Home() {
                 maxLength={300}
                 required
                 autoComplete="off"
-               
-              />
+               className="flex items-center gap-3 border-b border-neutral-300 px-1 py-2"
+               />
+
               <button
                 type="submit"
                 disabled={sending}
@@ -232,13 +233,13 @@ export default function Home() {
             {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
 
             {/* 댓글 카드 목록 */}
-                        <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
+             <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
               {entries.map((e) => (
                 <li
                   key={e.id}
                   className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/10"
                 >
-                  {/* 위: 동그란 사진 + 이름 */}
+                  {/* 사진, 이름 */}
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-neutral-100 ring-1 ring-black/10">
                       <Image
@@ -270,6 +271,7 @@ export default function Home() {
             </ul>
           </div>
         </div>
+
 
         {/* 기갈죠 - 누르면 방명록 */}
         <div className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${boardOpen ? "hidden" : ""}`}>
