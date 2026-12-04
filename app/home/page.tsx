@@ -218,7 +218,7 @@ export default function Home() {
                 maxLength={300}
                 required
                 autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
+               
               />
               <button
                 type="submit"
