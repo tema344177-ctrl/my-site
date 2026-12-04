@@ -20,6 +20,7 @@ type WindowName = "board" | "guest" | "bubble" | null;
 const LEFT_IMAGE = "/9.png";
 const CENTER_IMAGE = "/7.png";
 const GUEST_IMAGE = "/8.png";
+const AVATAR_IMAGE = "/12.png";
 
 function timeAgo(iso: string) {
   const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -231,17 +232,24 @@ export default function Home() {
             {error && <p className="mt-3 px-1 text-xs text-red-500">{error}</p>}
 
             {/* 댓글 카드 목록 */}
-            <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
+                        <ul className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
               {entries.map((e) => (
                 <li
                   key={e.id}
-                  className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/10"
+                  className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/10"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
-                    {e.name.charAt(0)}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
+                  {/* 위: 동그란 사진 + 이름 */}
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-neutral-100 ring-1 ring-black/10">
+                      <Image
+                        src={AVATAR_IMAGE}
+                        alt=""
+                        width={80}
+                        height={80}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex min-w-0 flex-1 items-baseline justify-between gap-2">
                       <span className="truncate text-sm font-semibold">
                         {e.name}
                       </span>
@@ -249,7 +257,11 @@ export default function Home() {
                         {timeAgo(e.created_at)}
                       </span>
                     </div>
-                    <p className="mt-1 break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
+                  </div>
+
+                  {/* 아래: 내용 상자 */}
+                  <div className="mt-3 rounded-xl bg-neutral-50 px-4 py-3 ring-1 ring-black/5">
+                    <p className="break-words whitespace-pre-wrap text-sm leading-6 text-neutral-700">
                       {e.message}
                     </p>
                   </div>
