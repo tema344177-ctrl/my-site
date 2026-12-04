@@ -206,9 +206,9 @@ export default function Home() {
        
 
             {/* 입력 카드 */}
-            <form
+                       <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-black/10"
+              className="flex items-center gap-3 border-b border-neutral-400 px-1 py-2"
             >
               <input
                 name="message"
@@ -216,9 +216,8 @@ export default function Home() {
                 maxLength={300}
                 required
                 autoComplete="off"
-               className="flex items-center gap-3 border-b border-neutral-300 px-1 py-2"
-               />
-
+                className="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none ring-0 placeholder:text-neutral-500 focus:outline-none focus:ring-0"
+              />
               <button
                 type="submit"
                 disabled={sending}
