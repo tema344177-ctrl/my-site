@@ -199,62 +199,7 @@ export default function Home() {
 
           </div>
         </div>
-
         {/* 기갈죠 - 방명록 */}
-        <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
-          <div className="rounded-3xl bg-white/90 px-5 py-4 shadow-lg ring-1 ring-black/5">
-            <p className="text-sm font-semibold">
-              댓글 {entries.length}개
-            </p>
-
-            <form
-              onSubmit={handleSubmit}
-              className="mt-3 flex items-center gap-3 border-b border-neutral-200 pb-3"
-            >
-              <input
-                name="message"
-                placeholder="댓글 달기..."
-                maxLength={300}
-                required
-                autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-400"
-              />
-
-              <button
-                type="submit"
-                disabled={sending}
-                className="shrink-0 text-sm font-semibold text-black transition hover:text-neutral-500 disabled:opacity-40"
-              >
-                {sending ? "..." : "게시"}
-              </button>
-            </form>
-
-            {error && (
-              <p className="mt-3 text-xs text-red-500">{error}</p>
-            )}
-
-            <ul className="mt-4 max-h-[40vh] space-y-4 overflow-y-auto pr-1">
-              {entries.map((e) => (
-                <li key={e.id}>
-                  <p className="break-words text-sm leading-5">
-                    <span className="mr-2 font-semibold">{e.name}</span>
-                    <span className="whitespace-pre-wrap">{e.message}</span>
-                  </p>
-
-                  <p className="mt-1 text-xs text-neutral-400">
-                    {timeAgo(e.created_at)}
-                  </p>
-                </li>
-              ))}
-
-              {entries.length === 0 && !error && (
-                <li className="py-2 text-center text-sm text-neutral-400"></li>
-              )}
-            </ul>
-          </div>
-        </div>
-
-              {/* 기갈죠 - 방명록 */}
         <div className={`w-full max-w-xl ${guestOpen ? "block" : "hidden"}`}>
           <div className="rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 sm:p-5">
             <p className="mb-3 px-1 text-sm font-semibold">
@@ -312,6 +257,24 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* 기갈죠 - 누르면 방명록 */}
+        <div className={`fixed left-[34%] top-[56%] z-20 -translate-x-1/2 -translate-y-1/2 ${boardOpen ? "hidden" : ""}`}>
+          <button
+            onClick={() => toggleWindow("guest")}
+            aria-label="방명록 열기"
+            aria-expanded={guestOpen}
+            className="cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95"
+          >
+            <Image
+              src={GUEST_IMAGE}
+              alt="방명록"
+              width={120}
+              height={120}
+              className="h-auto w-12 object-contain sm:w-16"
+            />
+          </button>
         </div>
 
         {/* 네루 */}
